@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>داشبورد جرّب لينجو بلانت</title><link rel="icon" href="img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:only light;--g9:#0b3d1a;--g6:#0f7a35;--y:#ffc531;--ln:#d9e4d6;--mut:#4a6152}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#f3f7f1;color:#12261a;font:600 16px/1.6 Cairo,system-ui,sans-serif;overflow-x:clip}h1,h2,h3,p{margin:0}
+.w{width:min(1120px,100% - 24px);margin-inline:auto}[hidden]{display:none!important}
+header{background:var(--g9);color:#fff;padding:14px 0}header .w{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header h1{font-size:20px;flex:1}
+button,select,input,textarea{font:700 16px Cairo,sans-serif;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.b{min-height:44px;border:0;border-radius:12px;padding:0 16px;background:var(--g6);color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.b.l{background:#e4efe0;color:var(--g9)}.b.wa{background:#128c4b}.b:disabled{opacity:.6}
+select,input,textarea{border:2px solid var(--ln);border-radius:12px;background:#fff;min-height:44px;padding:4px 12px;width:100%}
+.tabs{display:flex;gap:4px;background:#fff;border-bottom:1px solid var(--ln);position:sticky;top:0;z-index:5}.tabs .w{display:flex;gap:4px}.tabs button{flex:1;max-width:180px;border:0;background:none;min-height:52px;border-bottom:4px solid transparent}.tabs [aria-selected=true]{border-color:var(--g6);color:var(--g6)}
+.bar{display:grid;grid-template-columns:1fr 1fr auto auto;gap:8px;margin:16px 0}.nums{display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-radius:16px;overflow:hidden}.nums div{padding:14px 16px;border-inline-start:1px solid var(--ln)}.nums b{display:block;font-size:30px;line-height:1.2;font-weight:900;color:var(--g9)}
+.box{background:#fff;border-radius:16px;padding:18px;margin:14px 0}.box h2{font-size:19px;margin-bottom:10px}
+.br{display:grid;grid-template-columns:150px 1fr 118px;gap:10px;align-items:center;margin:8px 0}.br i{display:block;height:16px;border-radius:8px;background:#e4efe0;overflow:hidden}.br i i{background:var(--g6)}.br small{font-size:14px;color:var(--mut)}
+.fl{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin:14px 0}.wk{font-size:17px;margin:20px 0 8px;display:flex;justify-content:space-between;gap:10px}.wk span{color:var(--mut);font-size:15px}
+.r{background:#fff;border-radius:16px;padding:14px 16px;margin:8px 0;display:grid;grid-template-columns:1.3fr 1.3fr 1fr;gap:12px;align-items:start}.r h3{font-size:17px}.r small{font-size:14px;color:var(--mut);display:block;overflow-wrap:anywhere}.tg{display:flex;flex-wrap:wrap;gap:5px}.tg span{background:#e4efe0;border-radius:8px;padding:1px 9px;font-size:14px}.tg .w1{background:#ffe7a8}.act{display:grid;gap:6px}.op{font-size:15px;margin-top:6px}.st{color:#b06c00;letter-spacing:1px}
+.ph{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-bottom:8px}label{display:block;margin:12px 0 4px}.mu{color:var(--mut)}#msg{position:fixed;bottom:18px;inset-inline:16px;margin:auto;width:fit-content;max-width:100%;background:#12261a;color:#fff;border-radius:12px;padding:10px 18px;z-index:9}
+.gate{display:grid;place-items:center;min-height:70vh;text-align:center;gap:12px;align-content:center}
+@media(max-width:760px){.bar{grid-template-columns:1fr 1fr}.nums{grid-template-columns:1fr 1fr}.nums div{border-bottom:1px solid var(--ln)}.fl{grid-template-columns:1fr 1fr}.fl input{grid-column:1/-1}.r{grid-template-columns:1fr}.br{grid-template-columns:96px 1fr 84px;font-size:14px}}
+</style>
+</head>
+<body>
+<header><div class="w"><h1>جرّب لينجو بلانت · الداشبورد</h1><a class="b l" href="./">الصفحة</a><button class="b l" id="lo" hidden>خروج</button></div></header>
+<div id="gate" class="w gate"><p id="gt">بنحمّل…</p><button class="b" id="li" hidden>دخول بجوجل</button></div>
+<div id="main" hidden>
+<nav class="tabs"><div class="w" role="tablist"><button role="tab" data-t="over" aria-selected="true">نظرة عامة</button><button role="tab" data-t="ppl">الناس</button><button role="tab" data-t="ops">الآراء</button><button role="tab" data-t="set" id="setT">الإعدادات</button></div></nav>
+<div class="w"><div class="bar" id="per"><select id="mon" aria-label="الشهر"></select><select id="wk" aria-label="الأسبوع"></select><button class="b l" id="rf">تحديث</button><button class="b" id="csv">نزّل Excel</button></div>
+<div id="over"></div>
+<div id="ppl" hidden><div class="fl"><input id="q" type="search" placeholder="ابحث بالاسم أو الرقم أو الجيميل" aria-label="بحث"><select id="fp" aria-label="المنتج"><option value="">كل المنتجات</option></select><select id="fs" aria-label="المتابعة"><option value="">كل الحالات</option></select></div><div id="list"></div></div>
+<div id="ops" hidden></div><div id="set" hidden></div></div></div>
+<div id="msg" role="status" hidden></div>
+<script src="config.js"></script><script src="js/core.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],E=TRY.esc,D=TRY.DAY;
+const ST={new:'لسه ما كلمناهوش',talk:'اتكلمنا معاه',sub:'اشترك',no:'مش مهتم'},SEEN={videos:'الفيديوهات',vocab:'الكلمات',talk:'المحادثة',grammar:'الجرامر',practice:'التمارين',reading:'القراءة',games:'الألعاب',test:'الاختبار',convo:'المحادثة',levels:'المستويات',listening:'الاستماع',writing:'الكتابة'};
+const DEF='أهلًا يا {الاسم}، معاك أكاديمية لينجو بلانت.\nشكرًا إنك جرّبت {المنتج} معانا! حابين نعرف رأيك: إيه أكتر حاجة عجبتك؟ ولو حابب تكمّل، قولنا ونبعتلك التفاصيل.';
+let own=false,X={users:[],fb:[],crm:{},vis:{}},pub={},staff=[],shown=40,tm;
+const say=t=>{const m=$('#msg');m.textContent=t;m.hidden=false;clearTimeout(tm);tm=setTimeout(()=>m.hidden=true,3000);};
+const fd=t=>new Date(t).toLocaleDateString('ar-EG',{day:'numeric',month:'long'});
+const wkS=t=>{const d=new Date(t);d.setHours(0,0,0,0);d.setDate(d.getDate()-(d.getDay()+1)%7);return +d;}; /* weeks start on Saturday */
+const wkE=t=>{const d=new Date(t);d.setDate(d.getDate()+6);return +d;};
+const range=()=>{const [y,m]=$('#mon').value.split('-').map(Number);return [+new Date(y,m-1,1),+new Date(y,m,1)];};
+const crm=u=>X.crm[u.uid]||{},top=u=>{const w=Object.entries(u.want||{}).sort((a,b)=>b[1]-a[1])[0]||Object.entries(u.open||{}).sort((a,b)=>b[1]-a[1])[0];return w?w[0]:'';};
+const inWk=t=>{const v=$('#wk').value;return !v||wkS(t)===+v;};
+async function load(){const [a,b]=range();$('#rf').disabled=true;
+ try{if(TRY.ON){const db=TRY.db,F=firebase.firestore,ts=x=>F.Timestamp.fromMillis(x),id=F.FieldPath.documentId();
+   const [u,f,c,v]=await Promise.all([db.collection('trials').where('created','>=',ts(a)).where('created','<',ts(b)).orderBy('created','desc').get(),db.collection('feedback').where('at','>=',ts(a)).where('at','<',ts(b+8*D)).orderBy('at','desc').get(),db.collection('crm').where('tc','>=',a).where('tc','<',b).get(),db.collection('visits').where(id,'>=',TRY.day(a)).where(id,'<',TRY.day(b)).get()]);
+   X={users:u.docs.map(d=>({...d.data(),uid:d.id,created:TRY.ms(d.data().created)})),fb:f.docs.map(d=>({...d.data(),at:TRY.ms(d.data().at)})),crm:Object.fromEntries(c.docs.map(d=>[d.id,d.data()])),vis:Object.fromEntries(v.docs.map(d=>[d.id,d.data().n]))};}
+  else{const l=TRY.L();X={users:Object.entries(l.users).map(([k,u])=>({...u,uid:k})).filter(u=>u.created>=a&&u.created<b).sort((p,q)=>q.created-p.created),fb:Object.values(l.fb).filter(f=>f.at>=a&&f.at<b+8*D).sort((p,q)=>q.at-p.at),crm:l.crm,vis:Object.fromEntries(Object.entries(l.visits).filter(([k])=>k>=TRY.day(a)&&k<TRY.day(b)))};}
+  weeks();draw();}
+ catch(e){console.warn(e);say('البيانات ما اتحملتش. اتأكد من النت واضغط تحديث.');}
+ $('#rf').disabled=false;}
+function weeks(){const cur=$('#wk').value,[a,b]=range(),L=[];let t=wkS(a);while(t<b){L.push(t);t=new Date(t);t.setDate(t.getDate()+7);t=+t;}
+ $('#wk').innerHTML='<option value="">كل أسابيع الشهر</option>'+L.map(t=>{const n=X.users.filter(u=>wkS(u.created)===t).length;return `<option value="${t}">${fd(t)} – ${fd(wkE(t))} (${n})</option>`;}).join('');if(L.includes(+cur))$('#wk').value=cur;}
+const users=()=>X.users.filter(u=>inWk(u.created));
+const fbs=()=>{const ids=new Set(users().map(u=>u.uid));return X.fb.filter(f=>ids.has(f.uid));};
+function draw(){over();list();ops();}
+function over(){const U=users(),F=fbs(),v=Object.entries(X.vis).filter(([k])=>inWk(+new Date(k+'T12:00'))).reduce((s,x)=>s+x[1],0),ks=Object.keys(TRY.PROD),sub=U.filter(u=>crm(u).status==='sub').length;
+ const c=k=>U.filter(u=>(u.open||{})[k]).length,w=k=>U.filter(u=>(u.want||{})[k]).length,mx=Math.max(1,...ks.map(c),...ks.map(w));
+ const rows=(f,x)=>ks.slice().sort((a,b)=>f(b)-f(a)).map(k=>`<div class="br"><span>${E(TRY.PROD[k].t.split(' · ')[0])}</span><i><i style="width:${f(k)/mx*100}%"></i></i><small>${f(k)} ${x(k)}</small></div>`).join('');
+ const avg=k=>{const a=F.filter(f=>f.product===k);return a.length?`· ${(a.reduce((s,f)=>s+f.stars,0)/a.length).toFixed(1)} من 5`:'';};
+ $('#over').innerHTML=`<div class="nums"><div><b>${v}</b>زائر</div><div><b>${U.length}</b>سجّل</div><div><b>${U.filter(u=>Object.keys(u.open||{}).length).length}</b>جرّب فعلًا</div><div><b>${U.filter(u=>Object.keys(u.want||{}).length).length}</b>ضغط «عايز أشترك»</div><div><b>${sub}</b>اشترك</div></div>
+ <div class="box"><h2>جرّبوا إيه؟</h2>${rows(c,avg)}</div><div class="box"><h2>عايزين يشتركوا في إيه؟</h2>${rows(w,()=>'')}</div><p class="mu">الزائر بيتحسب مرة واحدة في اليوم لكل جهاز.</p>`;}
+const NZ=s=>String(s||'').toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
+function filt(){const q=NZ($('#q').value.trim()),qp=q.replace(/\D/g,'').replace(/^0/,''),p=$('#fp').value,s=$('#fs').value;return users().filter(u=>(!q||NZ(u.name).includes(q)||NZ(u.email).includes(q)||(qp.length>2&&u.phone.includes(qp)))&&(!p||(u.open||{})[p]||(u.want||{})[p])&&(!s||(crm(u).status||'new')===s));}
+function out(u){const p=top(u);return (pub.outreach||DEF).replaceAll('{الاسم}',u.name.split(' ')[0]).replaceAll('{المنتج}',p?TRY.PROD[p].t:'لينجو بلانت');}
+function row(u){const left=Math.ceil((u.created+TRY_CONFIG.days*D-Date.now())/D),F=X.fb.filter(f=>f.uid===u.uid),c=crm(u),n=k=>TRY.PROD[k]?TRY.PROD[k].t.split(' · ')[0]:k;
+ const seen=Object.keys(u.seen||{}).map(k=>{const [a,b]=k.split('_');return a==='accent'?'أكسنت درس '+(+(b||'').slice(3)||''):a==='movies'?'مشهد '+(b||'').replace(/\D/g,''):SEEN[b]||'';}).filter((x,i,A)=>x&&A.indexOf(x)===i);
+ return `<article class="r" data-u="${E(u.uid)}"><div><h3>${E(u.name)}</h3><small dir="ltr" style="text-align:right">+${E(u.phone)}</small><small>${E(u.email)}</small><small>سجّل ${fd(u.created)} · ${left>0?(left===1?'آخر يوم':left===2?'باقي يومين':'باقي '+left+' أيام'):'تجربته خلصت'}</small></div>
+ <div><div class="tg">${Object.keys(u.open||{}).map(k=>`<span>${E(n(k))}${k==='general'&&u.gl?' '+E(TRY.LVL[u.gl]):k==='skolish'&&u.sk?' '+E(TRY.YR[u.sk]):''}</span>`).join('')||'<span>ما فتحش حاجة لسه</span>'}${Object.keys(u.want||{}).map(k=>`<span class="w1">عايز ${E(n(k))}</span>`).join('')}</div>${seen.length?`<small style="margin-top:6px">شاف: ${E(seen.join('، '))}</small>`:''}${F.map(f=>`<p class="op"><span class="st">${'★'.repeat(f.stars)}</span> ${E(n(f.product))}${f.text?': '+E(f.text):''}</p>`).join('')}</div>
+ <div class="act"><a class="b wa" target="_blank" rel="noopener" href="${E(TRY.wa(u.phone,out(u)))}">كلّمه على واتساب</a><select data-st aria-label="المتابعة">${Object.entries(ST).map(([k,t])=>`<option value="${k}" ${(c.status||'new')===k?'selected':''}>${t}</option>`).join('')}</select><input data-nt placeholder="ملاحظة" aria-label="ملاحظة" maxlength="300" value="${E(c.note||'')}"></div></article>`;}
+function list(){const L=filt();let w=0;$('#list').innerHTML=L.length?L.slice(0,shown).map(u=>{const k=wkS(u.created),h=k!==w?`<h2 class="wk">أسبوع ${fd(k)} – ${fd(wkE(k))}<span>${L.filter(x=>wkS(x.created)===k).length}</span></h2>`:'';w=k;return h+row(u);}).join('')+(L.length>shown?`<button class="b l" id="more" style="width:100%">اعرض أكتر (${L.length-shown})</button>`:''):'<p class="box">مفيش حد هنا في الفترة دي.</p>';}
+function ops(){const F=fbs();$('#ops').innerHTML=F.length?F.map(f=>`<article class="box"><p><span class="st">${'★'.repeat(f.stars)}</span> <b>${E((TRY.PROD[f.product]||{}).t||f.product)}</b></p><p>${E(f.text)||'<span class="mu">من غير كلام</span>'}</p><p class="mu">${E(f.name)} · ${fd(f.at)} · <a target="_blank" rel="noopener" href="${E(TRY.wa(f.phone,''))}">واتساب</a></p></article>`).join(''):'<p class="box">لسه مفيش آراء في الفترة دي.</p>';}
+async function saveCrm(uid,o){const u=X.users.find(x=>x.uid===uid),n=Object.assign({},crm(u),o,{tc:u.created,by:TRY.who().email,at:Date.now()});
+ try{if(TRY.ON)await TRY.db.doc('crm/'+uid).set(n);else{const l=TRY.L();l.crm[uid]=n;TRY.saveL(l);}X.crm[uid]=n;over();say('اتحفظ');}catch(e){console.warn(e);say('ما اتحفظش. جرّب تاني.');}}
+function csv(){const H=['الاسم','واتساب','الجيميل','تاريخ التسجيل','الأسبوع','جرّب','المستوى','سنة سكولش','عايز يشترك في','الرأي','المتابعة','ملاحظة'];const q=s=>{s=String(s==null?'':s);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';},n=o=>Object.keys(o||{}).map(k=>TRY.PROD[k]?TRY.PROD[k].t:k).join(' / ');
+ const R=filt().map(u=>[q(u.name),'"=""'+u.phone.replace(/\D/g,'')+'"""',...[u.email,TRY.day(u.created),TRY.day(wkS(u.created)),n(u.open),TRY.LVL[u.gl]||'',TRY.YR[u.sk]||'',n(u.want),X.fb.filter(f=>f.uid===u.uid).map(f=>`${(TRY.PROD[f.product]||{}).t} ${f.stars}/5 ${f.text}`).join(' | '),ST[crm(u).status||'new'],crm(u).note||''].map(q)].join(','));
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+H.map(q).join(',')+'\r\n'+R.join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='try-lingo-planet-'+$('#mon').value+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);}
+function sett(){const ph=pub.phones.length?pub.phones:[{name:'',phone:''}];
+ $('#set').innerHTML=`<form class="box" id="sf"><h2>أرقام الأدمنز</h2><p class="mu">الأرقام دي بتظهر للطالب لما يضغط «عايز أشترك».</p><div id="phs">${ph.map(pr).join('')}</div><button type="button" class="b l" id="ap">ضيف رقم</button><label for="dc">نسبة الخصم لأصحاب التجربة</label><input id="dc" type="number" min="0" max="90" value="${+pub.discount||0}"><p class="mu">اكتب 0 لو مش عايز الخصم يظهر.</p><label for="or">رسالة الواتساب اللي بتبعتوها</label><textarea id="or" rows="6" maxlength="900">${E(pub.outreach||DEF)}</textarea><p class="mu">{الاسم} و{المنتج} بيتبدلوا لوحدهم لكل طالب.</p><label for="sa">جيميلات الأدمنز اللي يدخلوا الداشبورد (كل واحد في سطر)</label><textarea id="sa" dir="ltr" rows="4">${E(staff.join('\n'))}</textarea><button class="b" style="margin-top:14px" id="ss">احفظ الإعدادات</button></form>`;
+ $('#ap').onclick=()=>$('#phs').insertAdjacentHTML('beforeend',pr({}));$('#phs').onclick=e=>{if(e.target.matches('[data-rm]'))e.target.closest('.ph').remove();};
+ $('#sf').onsubmit=async e=>{e.preventDefault();const P=$$('#phs .ph').map(r=>({name:r.children[0].value.trim(),phone:r.children[1].value.trim()})).filter(p=>p.phone);if(!P.length||P.some(p=>!TRY.phone(p.phone)))return say('راجع أرقام الأدمنز، في رقم مش مظبوط.');
+  const o={phones:P,discount:Math.min(90,Math.max(0,Math.round(+$('#dc').value||0))),outreach:$('#or').value.trim()},s=$('#sa').value.split(/\s+/).map(x=>x.trim().toLowerCase()).filter(x=>x.includes('@'));$('#ss').disabled=true;
+  try{if(TRY.ON){await TRY.db.doc('config/public').set(o);await TRY.db.doc('config/staff').set({admins:s});}else{const l=TRY.L();l.pub=o;l.staff=s;TRY.saveL(l);}pub=o;staff=s;list();say('الإعدادات اتحفظت');}catch(x){console.warn(x);say('ما اتحفظتش. جرّب تاني.');}$('#ss').disabled=false;};}
+const pr=p=>`<div class="ph"><input placeholder="اسم الأدمن" aria-label="اسم الأدمن" value="${E(p.name||'')}"><input placeholder="01xxxxxxxxx" aria-label="رقم الأدمن" dir="ltr" type="tel" value="${E(p.phone||'')}"><button type="button" class="b l" data-rm>شيل</button></div>`;
+/* events */
+$$('[data-t]').forEach(b=>b.onclick=()=>{$$('[data-t]').forEach(x=>{x.setAttribute('aria-selected',x===b);$('#'+x.dataset.t).hidden=x!==b;});$('#per').hidden=b.dataset.t==='set';});
+$('#mon').onchange=()=>{$('#wk').value='';shown=40;load();};$('#wk').onchange=()=>{shown=40;draw();};$('#rf').onclick=load;$('#csv').onclick=csv;$('#q').oninput=$('#fp').onchange=$('#fs').onchange=()=>{shown=40;list();};
+$('#list').onclick=e=>{if(e.target.id==='more'){shown+=40;list();}};$('#list').onchange=e=>{const r=e.target.closest('[data-u]');if(!r)return;if(e.target.matches('[data-st]'))saveCrm(r.dataset.u,{status:e.target.value});if(e.target.matches('[data-nt]'))saveCrm(r.dataset.u,{note:e.target.value.trim()});};
+$('#lo').onclick=async()=>{await TRY.logout();location.reload();};
+$('#li').onclick=async()=>{try{if(TRY.ON)await TRY.login();else await TRY.login(TRY_CONFIG.owner);boot();}catch(e){console.warn(e);$('#gt').textContent='الدخول ما كملش. جرّب تاني.';}};
+$('#fp').insertAdjacentHTML('beforeend',Object.entries(TRY.PROD).map(([k,p])=>`<option value="${k}">${p.t}</option>`).join(''));$('#fs').insertAdjacentHTML('beforeend',Object.entries(ST).map(([k,t])=>`<option value="${k}">${t}</option>`).join(''));
+{const n=new Date(),a=[];for(let d=new Date(n.getFullYear(),n.getMonth(),1);d>=new Date(2026,11,1);d.setMonth(d.getMonth()-1))a.push(`<option value="${d.getFullYear()}-${d.getMonth()+1}">${d.toLocaleDateString('ar-EG',{month:'long',year:'numeric'})}</option>`);$('#mon').innerHTML=a.join('');}
+async function boot(){try{await TRY.fb();}catch(e){$('#gt').textContent='مفيش اتصال. اتأكد من النت واعمل تحديث.';return;}
+ const w=TRY.who();$('#lo').hidden=!w;if(!w){$('#gt').textContent='الداشبورد للأدمنز بس.';$('#li').hidden=false;return;}
+ own=(w.email||'').toLowerCase()===TRY_CONFIG.owner;let ok=own;try{if(TRY.ON){const d=await TRY.db.doc('config/staff').get();staff=d.exists?d.data().admins||[]:[];ok=true;}else{staff=TRY.L().staff;ok=own||staff.includes(w.email);}}catch(e){if(!own)ok=false;}
+ if(!ok){$('#gt').textContent='الجيميل ده ('+w.email+') مش مضاف كأدمن.';$('#li').hidden=false;return;}
+ pub=await TRY.pub();$('#gate').hidden=true;$('#main').hidden=false;$('#setT').hidden=!own;if(own)sett();load();}
+boot();
+}
+</script>
+</body>
+</html>

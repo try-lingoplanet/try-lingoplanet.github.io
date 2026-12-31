@@ -1,0 +1,29 @@
+/* strip, sheet and opinion card: same on every sample app */
+html.try-on{--tb:52px}
+html.try-on body{padding-top:var(--tb)}
+.trybar,.trysheet,.trycard{font-family:Cairo,system-ui,sans-serif;line-height:1.6}
+.trybar{position:fixed;top:0;left:0;right:0;height:var(--tb);z-index:900;display:flex;align-items:center;gap:8px;padding:0 12px;background:#0b3d1a;color:#fff}
+.trybar .trysp{flex:1}
+.trybar a,.trybar button,.trycard button{font:700 14px Cairo,sans-serif;border:0;border-radius:10px;min-height:38px;padding:0 12px;cursor:pointer;white-space:nowrap}
+.trybar .tryhome{color:#fff;text-decoration:none;display:flex;align-items:center;padding:0 4px}
+.tryleft{font-size:13px;font-weight:700;color:#d8f5a2;white-space:nowrap}
+.trybar .tryrate{background:#ffffff24;color:#fff}
+.trysub{background:#ffc531!important;color:#2b1d00!important}
+html.try-on .top{top:var(--tb)}html.try-on .secbar,html.try-on .secnav{top:calc(var(--tb) + 64px)}
+@media(min-width:761px){html.try-on body:not(.shmode) .vwrap{top:calc(var(--tb) + 64px)}}
+html.try-on #acFrame{top:var(--tb);height:calc(100% - var(--tb));height:calc(100dvh - var(--tb))}
+.trysheet{position:fixed;inset:0;z-index:2000;background:#04140bb8;display:grid;place-items:center;padding:16px;overflow:auto}
+.trybox{position:relative;width:min(440px,100%);background:#fff;color:#12261a;border-radius:20px;padding:26px 20px 20px;text-align:start}
+.trybox h2{font:800 22px/1.4 Cairo,sans-serif;margin:0 0 6px;padding-inline-end:36px;color:#0b3d1a}.trybox p{margin:0 0 12px;font-size:16px;font-weight:600}
+.tryx{position:absolute;top:12px;inset-inline-end:12px;width:40px;height:40px;border:0;border-radius:50%;background:#eef3ec;color:#12261a;font-size:24px;line-height:1;cursor:pointer}
+.trywa{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#128c4b;color:#fff!important;text-decoration:none;border-radius:14px;padding:13px 16px;font-weight:800;margin-top:8px}.trywa small{font-size:14px;font-weight:600}
+.trybox .tryoff{background:#fff3cd;color:#4a3300;border-radius:12px;padding:9px 14px}.tryoff b{font-size:20px}
+.trystars{display:flex;direction:ltr;justify-content:center;gap:2px;margin:4px 0 8px}.trystars button{border:0;background:none;font-size:42px;line-height:1.1;color:#cfd8cf;cursor:pointer;padding:0 5px}.trystars .on{color:#f5a800}
+.trylab{display:block;font-weight:700;margin-bottom:6px}.trybox textarea{width:100%;box-sizing:border-box;font:600 16px/1.6 Cairo,sans-serif;border:2px solid #cddccb;border-radius:12px;padding:10px;color:#12261a;background:#fff}
+.trybox .tryerr{color:#b3261e;margin:6px 0;min-height:1.4em;font-size:15px}.trygo{width:100%;min-height:50px;border:0;border-radius:14px;background:#0f7a35;color:#fff;font:800 17px Cairo,sans-serif;cursor:pointer}.trygo:disabled{opacity:.6}
+.trycard{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:#0b3d1a;color:#fff;border-radius:20px;padding:20px;margin:26px auto;max-width:1100px}
+.trycard h3{font:800 20px/1.4 Cairo,sans-serif;margin:0;color:#fff}.trycard p{margin:2px 0 0;color:#dcefdc;font-weight:600}.trycb{display:flex;gap:8px}.trycard button{min-height:46px;padding:0 18px;font-size:16px;background:#fff;color:#0b3d1a}
+.trylock{border:0;cursor:pointer;text-align:start;font:inherit;color:inherit}.trylock .sth{display:grid;place-items:center;font-size:38px;min-height:110px}
+.trybar :focus-visible,.trysheet :focus-visible,.trycard :focus-visible{outline:3px solid #ffc531;outline-offset:2px}
+@media(max-width:420px){.trybar{gap:5px;padding:0 8px}.trybar a,.trybar button{font-size:13px;padding:0 9px}.trybar .tryhome{padding:0 2px}.tryleft{font-size:12px}}
+@media print{.trybar,.trycard{display:none}html.try-on body{padding-top:0}}
