@@ -33,7 +33,7 @@ select,input,textarea{border:2px solid var(--ln);border-radius:12px;background:#
 <div id="ppl" hidden><div class="fl"><input id="q" type="search" placeholder="ابحث بالاسم أو الرقم أو الجيميل" aria-label="بحث"><select id="fp" aria-label="المنتج"><option value="">كل المنتجات</option></select><select id="fs" aria-label="المتابعة"><option value="">كل الحالات</option></select></div><div id="list"></div></div>
 <div id="ops" hidden></div><div id="set" hidden></div></div></div>
 <div id="msg" role="status" hidden></div>
-<script src="config.js"></script><script src="js/core.js?v=2"></script>
+<script src="config.js"></script><script src="js/core.js?v=3"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],E=TRY.esc,D=TRY.DAY;
@@ -52,9 +52,13 @@ async function load(){const [a,b]=range();$('#rf').disabled=true;
    const [u,f,c,v]=await Promise.all([db.collection('trials').where('created','>=',ts(a)).where('created','<',ts(b)).orderBy('created','desc').get(),db.collection('feedback').where('at','>=',ts(a)).where('at','<',ts(b+8*D)).orderBy('at','desc').get(),db.collection('crm').where('tc','>=',a).where('tc','<',b).get(),db.collection('visits').where(id,'>=',TRY.day(a)).where(id,'<',TRY.day(b)).get()]);
    X={users:u.docs.map(d=>({...d.data(),uid:d.id,created:TRY.ms(d.data().created)})),fb:f.docs.map(d=>({...d.data(),at:TRY.ms(d.data().at)})),crm:Object.fromEntries(c.docs.map(d=>[d.id,d.data()])),vis:Object.fromEntries(v.docs.map(d=>[d.id,d.data().n]))};}
   else{const l=TRY.L();X={users:Object.entries(l.users).map(([k,u])=>({...u,uid:k})).filter(u=>u.created>=a&&u.created<b).sort((p,q)=>q.created-p.created),fb:Object.values(l.fb).filter(f=>f.at>=a&&f.at<b+8*D).sort((p,q)=>q.at-p.at),crm:l.crm,vis:Object.fromEntries(Object.entries(l.visits).filter(([k])=>k>=TRY.day(a)&&k<TRY.day(b)))};}
-  weeks();draw();}
+  merge();weeks();draw();}
  catch(e){console.warn(e);say('البيانات ما اتحملتش. اتأكد من النت واضغط تحديث.');}
  $('#rf').disabled=false;}
+/* one person = one number: the same number opened from two browsers is shown once */
+function merge(){const by={},id={};X.users.forEach(u=>(by[u.phone]=by[u.phone]||[]).push(u));
+ X.users=Object.values(by).map(g=>{g.sort((a,b)=>!!X.crm[b.uid]-!!X.crm[a.uid]||(a.uid<b.uid?-1:1));const m={...g[0]};g.forEach(u=>{id[u.uid]=m.uid;['open','want','seen'].forEach(k=>{m[k]={...u[k],...m[k]};});m.gl=m.gl||u.gl;m.sk=m.sk||u.sk;});return m;}).sort((a,b)=>b.created-a.created);
+ X.fb.forEach(f=>{f.uid=id[f.uid]||f.uid;});}
 function weeks(){const cur=$('#wk').value,[a,b]=range(),L=[];let t=wkS(a);while(t<b){L.push(t);t=new Date(t);t.setDate(t.getDate()+7);t=+t;}
  $('#wk').innerHTML='<option value="">كل أسابيع الشهر</option>'+L.map(t=>{const n=X.users.filter(u=>wkS(u.created)===t).length;return `<option value="${t}">${fd(t)} – ${fd(wkE(t))} (${n})</option>`;}).join('');if(L.includes(+cur))$('#wk').value=cur;}
 const users=()=>X.users.filter(u=>inWk(u.created));
@@ -71,7 +75,7 @@ function filt(){const q=NZ($('#q').value.trim()),qp=q.replace(/\D/g,'').replace(
 function out(u){const p=top(u);return (pub.outreach||DEF).replaceAll('{الاسم}',u.name.split(' ')[0]).replaceAll('{المنتج}',p?TRY.PROD[p].t:'لينجو بلانت');}
 function row(u){const left=Math.min(TRY_CONFIG.days,Math.ceil((u.created+TRY_CONFIG.days*D-Date.now())/D)),F=X.fb.filter(f=>f.uid===u.uid),c=crm(u),n=k=>TRY.PROD[k]?TRY.PROD[k].t.split(' · ')[0]:k;
  const seen=Object.keys(u.seen||{}).map(k=>{const [a,b]=k.split('_');return a==='accent'?'أكسنت درس '+(+(b||'').slice(3)||''):a==='movies'?'مشهد '+(b||'').replace(/\D/g,''):SEEN[b]||'';}).filter((x,i,A)=>x&&A.indexOf(x)===i);
- return `<article class="r" data-u="${E(u.uid)}"><div><h3>${E(u.name)}</h3><small dir="ltr" style="text-align:right">+${E(u.phone)}</small><small>${E(u.email)}</small><small>سجّل ${fd(u.created)} · ${left>0?(left===1?'آخر يوم':left===2?'باقي يومين':'باقي '+left+' أيام'):'تجربته خلصت'}</small></div>
+ return `<article class="r" data-u="${E(u.uid)}"><div><h3>${E(u.name)}</h3><small dir="ltr" style="text-align:right">+${E(u.phone)}</small>${u.email?`<small>${E(u.email)}</small>`:''}<small>سجّل ${fd(u.created)} · ${left>0?(left===1?'آخر يوم':left===2?'باقي يومين':'باقي '+left+' أيام'):'تجربته خلصت'}</small></div>
  <div><div class="tg">${Object.keys(u.open||{}).map(k=>`<span>${E(n(k))}${k==='general'&&u.gl?' '+E(TRY.LVL[u.gl]):k==='skolish'&&u.sk?' '+E(TRY.YR[u.sk]):''}</span>`).join('')||'<span>ما فتحش حاجة لسه</span>'}${Object.keys(u.want||{}).map(k=>`<span class="w1">عايز ${E(n(k))}</span>`).join('')}</div>${seen.length?`<small style="margin-top:6px">شاف: ${E(seen.join('، '))}</small>`:''}${F.map(f=>`<p class="op"><span class="st">${'★'.repeat(f.stars)}</span> ${E(n(f.product))}${f.text?': '+E(f.text):''}</p>`).join('')}</div>
  <div class="act"><a class="b wa" target="_blank" rel="noopener" href="${E(TRY.wa(u.phone,out(u)))}">كلّمه على واتساب</a><select data-st aria-label="المتابعة">${Object.entries(ST).map(([k,t])=>`<option value="${k}" ${(c.status||'new')===k?'selected':''}>${t}</option>`).join('')}</select><input data-nt placeholder="ملاحظة" aria-label="ملاحظة" maxlength="300" value="${E(c.note||'')}"></div></article>`;}
 function list(){const L=filt();let w=0;$('#list').innerHTML=L.length?L.slice(0,shown).map(u=>{const k=wkS(u.created),h=k!==w?`<h2 class="wk">أسبوع ${fd(k)} – ${fd(wkE(k))}<span>${L.filter(x=>wkS(x.created)===k).length}</span></h2>`:'';w=k;return h+row(u);}).join('')+(L.length>shown?`<button class="b l" id="more" style="width:100%">اعرض أكتر (${L.length-shown})</button>`:''):'<p class="box">مفيش حد هنا في الفترة دي.</p>';}
@@ -97,7 +101,7 @@ $('#li').onclick=async()=>{try{if(TRY.ON)await TRY.login();else await TRY.login(
 $('#fp').insertAdjacentHTML('beforeend',Object.entries(TRY.PROD).map(([k,p])=>`<option value="${k}">${p.t}</option>`).join(''));$('#fs').insertAdjacentHTML('beforeend',Object.entries(ST).map(([k,t])=>`<option value="${k}">${t}</option>`).join(''));
 {const n=new Date(),a=[];for(let d=new Date(n.getFullYear(),n.getMonth(),1);d>=new Date(2026,11,1);d.setMonth(d.getMonth()-1))a.push(`<option value="${d.getFullYear()}-${d.getMonth()+1}">${d.toLocaleDateString('ar-EG',{month:'long',year:'numeric'})}</option>`);$('#mon').innerHTML=a.join('');}
 async function boot(){try{await TRY.fb();}catch(e){$('#gt').textContent='مفيش اتصال. اتأكد من النت واعمل تحديث.';return;}
- const w=TRY.who();$('#lo').hidden=!w;if(!w){$('#gt').textContent='الداشبورد للأدمنز بس.';$('#li').hidden=false;return;}
+ let w=TRY.who();if(w&&w.anon)w=null;$('#lo').hidden=!w;if(!w){$('#gt').textContent='الداشبورد للأدمنز بس.';$('#li').hidden=false;return;}
  own=(w.email||'').toLowerCase()===TRY_CONFIG.owner;let ok=own;try{if(TRY.ON){const d=await TRY.db.doc('config/staff').get();staff=d.exists?d.data().admins||[]:[];ok=true;}else{staff=TRY.L().staff;ok=own||staff.includes(w.email);}}catch(e){if(!own)ok=false;}
  if(!ok){$('#gt').textContent='الجيميل ده ('+w.email+') مش مضاف كأدمن.';$('#li').hidden=false;return;}
  pub=await TRY.pub();$('#gate').hidden=true;$('#main').hidden=false;$('#setT').hidden=!own;if(own)sett();load();}

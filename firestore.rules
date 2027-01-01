@@ -1,6 +1,7 @@
 rules_version = '2';
 service cloud.firestore { match /databases/{database}/documents {
   function signedIn() { return request.auth != null && request.auth.token.email_verified == true; }
+  function visitor() { return request.auth != null; }   // a name and a number, no Gmail
   function mail() { return request.auth.token.email.lower(); }
   function isOwner() { return signedIn() && mail() == 'diaamagdy4112000@gmail.com'; }
   function isStaff() { return isOwner() || (signedIn() && exists(/databases/$(database)/documents/config/staff) && mail() in get(/databases/$(database)/documents/config/staff).data.admins); }
@@ -9,17 +10,18 @@ service cloud.firestore { match /databases/{database}/documents {
   match /config/public { allow get: if true; allow write: if isOwner(); }
   match /config/staff { allow get: if isStaff(); allow write: if isOwner(); }
 
-  // one trial per Gmail; the start time is the server's and can never change
+  // the start time is the server's and can never change; the same number on another browser continues the same week
   match /trials/{uid} {
-    allow read: if isStaff() || (signedIn() && request.auth.uid == uid);
-    allow create: if signedIn() && request.auth.uid == uid
+    allow read: if isStaff() || (visitor() && request.auth.uid == uid);
+    allow create: if visitor() && request.auth.uid == uid
       && request.resource.data.keys().hasOnly(['name','phone','email','created'])
-      && request.resource.data.created == request.time
-      && request.resource.data.email == request.auth.token.email
+      && request.resource.data.email == request.auth.token.get('email', '')
       && request.resource.data.name is string && request.resource.data.name.size() >= 5 && request.resource.data.name.size() <= 60
       && request.resource.data.phone.matches('^[1-9][0-9]{9,14}$')
-      && getAfter(/databases/$(database)/documents/phones/$(request.resource.data.phone)).data.uid == uid;
-    allow update: if signedIn() && request.auth.uid == uid && active(resource.data)
+      && (exists(/databases/$(database)/documents/phones/$(request.resource.data.phone))
+        ? request.resource.data.created == get(/databases/$(database)/documents/phones/$(request.resource.data.phone)).data.created
+        : (request.resource.data.created == request.time && getAfter(/databases/$(database)/documents/phones/$(request.resource.data.phone)).data.uid == uid));
+    allow update: if visitor() && request.auth.uid == uid && active(resource.data)
       && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['gl','sk','open','seen','want','last'])
       && (!('gl' in resource.data) || request.resource.data.gl == resource.data.gl)
       && (!('sk' in resource.data) || request.resource.data.sk == resource.data.sk)
@@ -30,13 +32,14 @@ service cloud.firestore { match /databases/{database}/documents {
   }
   // one trial per phone number
   match /phones/{p} {
-    allow create: if signedIn() && request.resource.data.keys().hasOnly(['uid']) && request.resource.data.uid == request.auth.uid
+    allow create: if visitor() && request.resource.data.keys().hasOnly(['uid','created']) && request.resource.data.get('created', request.time) == request.time && request.resource.data.uid == request.auth.uid
       && getAfter(/databases/$(database)/documents/trials/$(request.auth.uid)).data.phone == p;
-    allow read, update, delete: if false;
+    allow get: if visitor();
+    allow list, update, delete: if false;
   }
   match /feedback/{id} {
     allow read: if isStaff();
-    allow create, update: if signedIn() && request.resource.data.uid == request.auth.uid
+    allow create, update: if visitor() && request.resource.data.uid == request.auth.uid
       && id == request.auth.uid + '_' + request.resource.data.product
       && request.resource.data.product in ['general','accent','movies','skolish','german']
       && request.resource.data.keys().hasOnly(['uid','name','phone','product','stars','text','at'])

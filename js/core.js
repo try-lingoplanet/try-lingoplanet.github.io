@@ -27,8 +27,8 @@ const T={
     if(/^01[0125]\d{8}$/.test(p))return '2'+p;if(/^1[0125]\d{8}$/.test(p))return '20'+p;p=p.replace(/^\+/,'');
     if(/^20/.test(p))return /^201[0125]\d{8}$/.test(p)?p:'';return /^[1-9]\d{9,14}$/.test(p)?p:'';},
   wa:(p,m)=>'https://wa.me/'+(T.phone(p)||String(p).replace(/\D/g,''))+'?text='+encodeURIComponent(m||''),
-  who(){return ON?(auth&&auth.currentUser?{uid:auth.currentUser.uid,email:auth.currentUser.email||'',name:auth.currentUser.displayName||''}:null):(L().me||null);},
-  async login(email){
+  who(){return ON?(auth&&auth.currentUser?{uid:auth.currentUser.uid,email:auth.currentUser.email||'',anon:auth.currentUser.isAnonymous,name:auth.currentUser.displayName||''}:null):(L().me||null);},
+  async login(email){ /* dashboard admins only; visitors register with a name and a number */
     if(!ON){const d=L();d.me={uid:'u_'+email.replace(/\W/g,'_'),email,name:''};T.saveL(d);return;}
     await fb();const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});await auth.signInWithPopup(p);
   },
@@ -40,10 +40,13 @@ const T={
     let d=null;if(ON){const x=await db.doc('trials/'+w.uid).get();d=x.exists?x.data({serverTimestamps:'estimate'}):null;}else d=L().users[w.uid]||null;
     if(!d){ls(SK,null);T.s=null;return null;}
     const p=await T.pub();T.s=Object.assign({},d,{uid:w.uid,created:ms(d.created),phones:p.phones,discount:+p.discount||0});delete T.s.seen;ls(SK,T.s);return T.s;},
-  async start(name,phone){const w=T.who();
-    if(ON){const ts=firebase.firestore.FieldValue.serverTimestamp(),b=db.batch();b.set(db.doc('phones/'+phone),{uid:w.uid});b.set(db.doc('trials/'+w.uid),{name,phone,email:w.email,created:ts});
-      try{await b.commit();}catch(e){if(e.code==='permission-denied')throw new Error('used');throw e;}}
-    else{const d=L();if(d.phones[phone])throw new Error('used');d.phones[phone]=w.uid;d.users[w.uid]={name,phone,email:w.email,created:Date.now()};T.saveL(d);}
+  /* register with a name and a number. The same number from another browser continues the same week */
+  async start(name,phone){
+    if(ON){await fb();if(!auth.currentUser)await auth.signInAnonymously();const w=T.who(),pr=db.doc('phones/'+phone),tr=db.doc('trials/'+w.uid),row={name,phone,email:w.email};
+      const old=await pr.get({source:'server'});
+      if(old.exists){const c=old.data().created;if(!c)throw new Error('used');await tr.set({...row,created:c});}
+      else{const ts=firebase.firestore.FieldValue.serverTimestamp(),b=db.batch();b.set(pr,{uid:w.uid,created:ts});b.set(tr,{...row,created:ts});await b.commit();}}
+    else{const d=L();d.me=d.me||{uid:'u_'+Date.now(),email:'',name:''};const o=d.phones[phone]=d.phones[phone]||{uid:d.me.uid,created:Date.now()};d.users[d.me.uid]={name,phone,email:d.me.email,created:o.created};T.saveL(d);}
     return T.refresh();},
   async up(o){ /* o = {'open.general':time} style paths */
     if(!T.s)return;if(ON){await fb();if(!auth.currentUser)return;await db.doc('trials/'+T.s.uid).update(o);}
@@ -58,7 +61,7 @@ const T={
     try{if(ON){await fb();const r=db.doc('visits/'+k);await db.runTransaction(async t=>{const x=await t.get(r);x.exists?t.update(r,{n:x.data().n+1}):t.set(r,{n:1});});}else{const d=L();d.visits[k]=(d.visits[k]||0)+1;T.saveL(d);}}catch(e){console.warn('visit',e);}},
   day(t){const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');},
   msg(prod){const s=T.s||{},x=prod==='general'&&s.gl?' (ليفل '+LVL[s.gl]+')':prod==='skolish'&&s.sk?' ('+YR[s.sk]+')':'';
-    return `السلام عليكم 👋\nأنا جرّبت لينجو بلانت مجانًا وعايز أشترك في: ${prod?PROD[prod].t+x:'…'}\nالاسم: ${s.name||''}\nالجيميل: ${s.email||''}`+(s.discount?`\nوعايز خصم التجربة ${s.discount}%`:'');}
+    return `السلام عليكم 👋\nأنا جرّبت لينجو بلانت مجانًا وعايز أشترك في: ${prod?PROD[prod].t+x:'…'}\nالاسم: ${s.name||''}\nالرقم: ${s.phone?'+'+s.phone:''}`+(s.discount?`\nوعايز خصم التجربة ${s.discount}%`:'');}
 };
 window.TRY=T;
 })();

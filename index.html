@@ -77,7 +77,7 @@ footer{padding:24px 0 32px;font-size:15px;color:var(--mut);text-align:center}
 <tr><th scope="row">الأفلام</th><td>4 مشاهد من فيلم</td><td>الفيلم كامل وباقي أفلام المستوى</td></tr>
 <tr><th scope="row">سكولش</th><td>أول وحدة من سنتك</td><td>وحدات الترم والقصة والامتحانات</td></tr>
 <tr><th scope="row">الأكسنت</th><td>أول 3 دروس</td><td>باقي الدروس</td></tr></tbody></table></section>
-<section class="how"><div class="w"><h2>إزاي تبدأ؟</h2><ol><li><h3>سجّل بالجيميل</h3><p>اكتب اسمك ورقم الواتساب بتاعك مرة واحدة.</p></li><li><h3>جرّب على طول</h3><p>كل حاجة بتفتح في ساعتها، من غير ما تستنى موافقة.</p></li><li><h3>قول رأيك</h3><p>ولو عجبك، كلّم الأدمن من نفس الصفحة وكمّل معانا.</p></li></ol></div></section>
+<section class="how"><div class="w"><h2>إزاي تبدأ؟</h2><ol><li><h3>سجّل بالاسم والرقم</h3><p>اكتب اسمك ورقم الواتساب بتاعك، وبس.</p></li><li><h3>جرّب على طول</h3><p>كل حاجة بتفتح في ساعتها، من غير ما تستنى موافقة.</p></li><li><h3>قول رأيك</h3><p>ولو عجبك، كلّم الأدمن من نفس الصفحة وكمّل معانا.</p></li></ol></div></section>
 <section class="faq" id="faq"><div class="w"><h2>أسئلة بتتكرر</h2><div>
 <details open><summary>هدفع حاجة في التجربة؟</summary><p>لا. الأسبوع مجاني، ومش بنطلب بيانات دفع، ومفيش أي اشتراك بيبدأ لوحده.</p></details>
 <details><summary>إيه اللي بيحصل بعد 7 أيام؟</summary><p>التجربة بتتقفل. لو حابب تكمّل، كلّم الأدمن على الواتساب ويفتحلك اللي اخترته.</p></details>
@@ -94,11 +94,10 @@ label{display:block;font-weight:600;margin:12px 0 4px}input{width:100%;min-heigh
 .d .b.wa{justify-content:space-between;width:100%;margin-top:8px}.off{background:#fff3cd;border-radius:12px;padding:8px 14px}
 </style>
 <dialog id="dlg"><div class="d" id="dd"></div></dialog>
-<script src="config.js"></script><script src="js/core.js?v=2"></script>
+<script src="config.js"></script><script src="js/core.js?v=3"></script>
 <script>
 {
 const $=s=>document.querySelector(s),E=TRY.esc,dlg=$('#dlg');
-const UA=navigator.userAgent,INAPP=/FBAN|FBAV|FB_IAB|Instagram|Messenger|TikTok|musical_ly|BytedanceWebview|Snapchat|Line\//i.test(UA),AND=/Android/i.test(UA);
 let next=null,busy=true,st='out',pub={phones:TRY_CONFIG.phones,discount:0};
 const open=h=>{$('#dd').innerHTML='<button class="x" aria-label="اقفل">×</button>'+h;$('#dd .x').onclick=()=>dlg.close();if(!dlg.open)dlg.showModal();};
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
@@ -113,20 +112,12 @@ function paint(){
   const g=TRY.s.gl,k=TRY.s.sk;if(g){$('[data-got=general]').textContent='يونت 1 من '+TRY.LVL[g];$('[data-try=general]').textContent='كمّل التجربة';}if(k){$('[data-got=skolish]').textContent='أول وحدة · '+TRY.YR[k];$('[data-try=skolish]').textContent='كمّل التجربة';}}
  else if(st==='end'){$('#hero').innerHTML=`<h1>أسبوع التجربة خلص</h1><p>نتمنى تكون استمتعت معانا. كلّم الأدمن وافتح اللي عجبك كامل.</p><button class="b" id="endSub">عايز أشترك</button>`;$('#endSub').onclick=()=>contact('','كمّل معانا','قول للأدمن إيه أكتر منتج عجبك.');$('#days').innerHTML='<b>شكرًا</b>على تجربتك';$('#pt').textContent='تحب تكمّل في إيه؟';$('#pl').textContent='اختار المنتج، وهنوصّلك بالأدمن على الواتساب.';document.querySelectorAll('[data-try]:not([data-try=german])').forEach(b=>b.textContent='عايز أشترك');}
  if(pub.discount)$('#ep').textContent=`كلّم الأدمن دلوقتي واحصل على خصم ${pub.discount}%.`;}
-function inapp(){const u=location.href.split('#')[0];
- open(`<h2>افتح الصفحة في المتصفح</h2><p>جوجل مش بيسمح بتسجيل الدخول من جوه فيسبوك أو إنستجرام أو تيك توك.</p>${AND?`<a class="b full" href="intent://${E(u.replace(/^https?:\/\//,''))}#Intent;scheme=https;package=com.android.chrome;end">افتحها في Chrome</a>`:`<p>اضغط على النقط أو علامة المشاركة، واختار «Open in browser» أو «فتح في Safari».</p>`}<label for="lnk">أو انسخ اللينك</label><input id="lnk" dir="ltr" readonly value="${E(u)}"><button class="b wt full" id="cpy">انسخ اللينك</button>`);
- $('#cpy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(u);}catch(x){$('#lnk').select();document.execCommand('copy');}b.textContent='اللينك اتنسخ';};}
-async function login(){
- if(TRY.ON&&INAPP)return inapp();
- if(!TRY.ON){open(`<h2>دخول تجريبي</h2><p>قاعدة البيانات لسه ما اتوصلتش.</p><form id="lf"><label for="em">الجيميل</label><input id="em" type="email" dir="ltr" required><button class="b full" style="margin-top:14px">دخول</button></form>`);$('#lf').onsubmit=async e=>{e.preventDefault();await TRY.login($('#em').value.trim().toLowerCase());after();};return;}
- try{await TRY.login();await after();}catch(e){console.warn(e);if(/popup-closed|cancelled/.test(e.code||''))return;open(`<h2>الدخول ما كملش</h2><p>${/popup-blocked/.test(e.code||'')?'المتصفح قفل شباك جوجل. اسمح بالنوافذ المنبثقة وجرّب تاني.':'اتأكد من النت وجرّب تاني.'}</p><button class="b full" id="rt">جرّب تاني</button>`);$('#rt').onclick=()=>{dlg.close();login();};}}
-async function after(){await TRY.refresh();state();if(st==='form')return form();if(dlg.open)dlg.close();if(next&&st==='on'){const p=next;next=null;go(p);}else scrollTo({top:0});}
-function form(){const w=TRY.who();
- open(`<h2>خطوة واحدة وتبدأ</h2><p dir="ltr" style="text-align:right">${E(w.email)}</p><form id="f" novalidate><label for="nm">الاسم الثلاثي</label><input id="nm" autocomplete="name" maxlength="60"><label for="ph">رقم الواتساب</label><input id="ph" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" maxlength="20" placeholder="01xxxxxxxxx"><p class="hint">لو برّه مصر، اكتب الرقم بكود الدولة. ولو أقل من 18 سنة، اكتب رقم ولي أمرك.</p><p class="err" id="er" role="alert"></p><button class="b full" id="sv">ابدأ الأسبوع المجاني</button><p class="hint">هنتواصل معاك على الواتساب عشان نعرف رأيك، ونقولك على الاشتراك. التجربة مرة واحدة لكل جيميل ورقم.</p></form>`);
+function form(){
+ open(`<h2>خطوة واحدة وتبدأ</h2><form id="f" novalidate><label for="nm">الاسم الثلاثي</label><input id="nm" autocomplete="name" maxlength="60"><label for="ph">رقم الواتساب</label><input id="ph" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" maxlength="20" placeholder="01xxxxxxxxx"><p class="hint">لو برّه مصر، اكتب الرقم بكود الدولة. ولو أقل من 18 سنة، اكتب رقم ولي أمرك.</p><p class="err" id="er" role="alert"></p><button class="b full" id="sv">ابدأ الأسبوع المجاني</button></form>`);
  $('#f').onsubmit=async e=>{e.preventDefault();const n=$('#nm').value.trim().replace(/\s+/g,' '),p=TRY.phone($('#ph').value),er=$('#er');
   if(n.split(' ').length<3||n.length<5){er.textContent='اكتب اسمك الثلاثي.';return $('#nm').focus();}if(!p){er.textContent='رقم الواتساب مش مظبوط، راجعه.';return $('#ph').focus();}
   const b=$('#sv');b.disabled=true;er.textContent='';
-  try{await TRY.start(n,p);state();if(next){const q=next;next=null;go(q);}else{dlg.close();$('#products').scrollIntoView();}}
+  try{await TRY.start(n,p);state();if(next){const q=next;next=null;go(q);}else{dlg.close();st==='end'?scrollTo({top:0}):$('#products').scrollIntoView();}}
   catch(x){console.warn(x);b.disabled=false;er.textContent=x.message==='used'?'الرقم ده اتعملت بيه تجربة قبل كده. كلّم الأدمن لو محتاج مساعدة.':'التسجيل ما كملش. اتأكد من النت وجرّب تاني.';}};}
 const LVD=[['preA1','التأسيس'],['a1p','مبتدئ متقدم'],['a2','قبل المتوسط'],['a2p','قبل المتوسط +'],['b1','متوسط'],['b1p','متوسط +'],['b2','فوق المتوسط'],['b2p','فوق المتوسط +'],['c1','متقدم']];
 function pick(kind){const g=kind==='general';let v=null;
@@ -137,10 +128,10 @@ function go(p){
  if(busy)return;
  if(p==='german')return contact('german','الألماني قريبًا','ابعت للأدمن، ونكلّمك أول ما ينزل.');
  if(st==='end')return contact(p,'كمّل في '+TRY.PROD[p].t,'كلّم الأدمن دلوقتي ويفتحلك المنتج كامل.');
- if(st==='out'){next=p;return login();}if(st==='form'){next=p;return form();}
+ if(st==='out'||st==='form'){next=p;return form();}
  if(p==='general'&&!TRY.s.gl)return pick('general');if(p==='skolish'&&!TRY.s.sk)return pick('skolish');location.href=URLS[p];}
 document.querySelectorAll('[data-try]').forEach(b=>b.onclick=()=>go(b.dataset.try));
-$('#goTop').onclick=()=>{if(busy)return;st==='form'?form():login();};$('#sub').onclick=()=>contact('','عايز تشترك؟','كلّم الأدمن وقوله إيه المنتج اللي عجبك.');
+$('#goTop').onclick=()=>{if(busy)return;next=null;form();};$('#sub').onclick=()=>contact('','عايز تشترك؟','كلّم الأدمن وقوله إيه المنتج اللي عجبك.');
 $('#out').onclick=async()=>{await TRY.logout();location.reload();};
 addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
 (async()=>{try{await TRY.fb();if(TRY.who())await TRY.refresh();state();}catch(e){console.warn(e);$('#hero .small')&&($('#hero .small').textContent='في مشكلة في الاتصال. اتأكد من النت واعمل تحديث للصفحة.');}busy=false;pub=await TRY.pub();paint();TRY.visit();})();
