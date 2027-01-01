@@ -37,7 +37,7 @@ select,input,textarea{border:2px solid var(--ln);border-radius:12px;background:#
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],E=TRY.esc,D=TRY.DAY;
-const ST={new:'لسه ما كلمناهوش',talk:'اتكلمنا معاه',sub:'اشترك',no:'مش مهتم'},SEEN={videos:'الفيديوهات',vocab:'الكلمات',talk:'المحادثة',grammar:'الجرامر',practice:'التمارين',reading:'القراءة',games:'الألعاب',test:'الاختبار',convo:'المحادثة',levels:'المستويات',listening:'الاستماع',writing:'الكتابة'};
+const ST={new:'لسه ما كلمناهوش',talk:'اتكلمنا معاه',sub:'اشترك',no:'مش مهتم'},SEEN={videos:'الفيديوهات',vocab:'الكلمات',talk:'المحادثة',grammar:'الجرامر',practice:'التمارين',reading:'القراءة',games:'الألعاب',test:'الاختبار',convo:'المحادثة',levels:'المستويات',listening:'الاستماع',writing:'الكتابة',letstalk:"Let's Talk"};
 const DEF='أهلًا يا {الاسم}، معاك أكاديمية لينجو بلانت.\nشكرًا إنك جرّبت {المنتج} معانا! حابين نعرف رأيك: إيه أكتر حاجة عجبتك؟ ولو حابب تكمّل، قولنا ونبعتلك التفاصيل.';
 let own=false,X={users:[],fb:[],crm:{},vis:{}},pub={},staff=[],shown=40,tm;
 const say=t=>{const m=$('#msg');m.textContent=t;m.hidden=false;clearTimeout(tm);tm=setTimeout(()=>m.hidden=true,3000);};

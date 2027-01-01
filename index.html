@@ -9,77 +9,88 @@
 <meta property="og:description" content="ادخل بنفسك وجرّب تطبيقاتنا قبل ما تشترك.">
 <meta name="theme-color" content="#0b3d1a">
 <link rel="icon" href="img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:only light;--g9:#0b3d1a;--g6:#0f7a35;--lime:#c5ec5b;--y:#ffc531;--ink:#12261a}
-*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
-body{margin:0;background:#fff;color:var(--ink);font:600 17px/1.7 Cairo,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:900;line-height:1.3;text-wrap:balance}img{max-width:100%;display:block}
-.w{width:min(1120px,100% - 32px);margin-inline:auto}
-.b{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border:0;border-radius:16px;font:800 18px Cairo,sans-serif;cursor:pointer;text-decoration:none;background:var(--y);color:#2b1d00}
-.b:hover{filter:brightness(1.05)}.b:disabled{opacity:.6;cursor:default}.b.wt{background:#fff;color:var(--g9)}.b.wa{background:#128c4b;color:#fff}.b.full{width:100%}
-:focus-visible{outline:3px solid var(--y);outline-offset:3px}
-[hidden]{display:none!important}
+@font-face{font-family:Alexandria;src:url(fonts/alexandria-arabic-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC,U+200C-200E}
+@font-face{font-family:Alexandria;src:url(fonts/alexandria-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:only light;--g9:#0a3319;--g8:#0f4423;--g6:#0f7a35;--tint:#eef6ec;--y:#ffc531;--ink:#11231a;--mut:#4b5f53;--ln:#dde8da}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.85 Alexandria,Cairo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}h1,h2,h3{font-weight:700;line-height:1.35;text-wrap:balance}img{max-width:100%;display:block}
+.w{width:min(1140px,100% - 40px);margin-inline:auto}h2{font-size:clamp(26px,3.6vw,38px)}.lead{color:var(--mut);margin-top:8px;max-width:36em}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border:0;border-radius:14px;font:600 17px Alexandria,Cairo,sans-serif;cursor:pointer;text-decoration:none;background:var(--y);color:#2b1d00;transition:background .2s}
+.b:hover{background:#ffd25e}.b:disabled{opacity:.6;cursor:default}.b.wt{background:#fff;color:var(--g9)}.b.dk{background:var(--g9);color:#fff}.b.dk:hover{background:var(--g8)}.b.wa{background:#128c4b;color:#fff}.b.full{width:100%}
+:focus-visible{outline:3px solid var(--y);outline-offset:3px}[hidden]{display:none!important}
+.ph{width:236px;flex:none;border-radius:34px;background:#0b0f0c;padding:8px;box-shadow:0 24px 50px -18px #04140b99}.ph img{width:100%;height:auto;border-radius:27px;aspect-ratio:600/1230;object-fit:cover;object-position:top}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <style>
-.hero{background:var(--g9);color:#fff;overflow:clip;position:relative}
-.hero::before{content:"";position:absolute;width:900px;height:900px;border-radius:50%;background:#12632c;inset-inline-end:-330px;top:60px}
-.nav{position:relative;display:flex;align-items:center;gap:10px;padding:14px 0}.nav img{width:42px;height:42px;border-radius:12px}.nav b{font:700 20px Fredoka,sans-serif;direction:ltr}.nav span{flex:1}
-.nav button{background:none;border:0;color:#d8f5a2;font:700 15px Cairo;min-height:44px;cursor:pointer}
-.hg{position:relative;display:grid;grid-template-columns:1.15fr .85fr;align-items:end;gap:24px;padding-top:18px}
-.ht{padding-bottom:54px;align-self:center}h1{font-size:clamp(34px,6.4vw,62px)}.ht>p{font-size:19px;max-width:32em;margin:14px 0 24px;color:#e4f4e2}
-.birds{position:relative;align-self:end}.birds img{width:min(330px,100%);margin-inline:auto;transform-origin:50% 100%;animation:hi 3.6s ease-in-out infinite}
-@keyframes hi{50%{transform:rotate(-2.2deg) scale(1.015)}}
-.days{position:absolute;top:6%;inset-inline-start:0;background:var(--y);color:#2b1d00;border-radius:22px;padding:10px 18px;font-weight:900;line-height:1.2;text-align:center;transform:rotate(5deg)}.days b{display:block;font-size:34px}
-.small{font-size:15px;color:#cfe8cd;margin-top:12px}
-@media(max-width:760px){.hg{grid-template-columns:1fr;gap:0}.ht{padding-bottom:10px}.birds img{width:210px}.days{top:12%;inset-inline-start:4%}}
+.bar{position:sticky;top:0;z-index:20;background:var(--g9);color:#fff}.bar .w{display:flex;align-items:center;gap:10px;min-height:64px}.bar img{width:38px;height:38px;border-radius:11px}.bar b{font-weight:700;font-size:18px;direction:ltr;flex:1;text-align:right}
+.bar nav{display:flex;gap:24px;margin-inline-end:12px}.bar nav a{color:#dbeadb;text-decoration:none;font-size:15px;padding:8px 0}.bar button{background:#ffffff1f;border:0;border-radius:11px;color:#fff;font:600 15px Alexandria,sans-serif;min-height:42px;padding:0 16px;cursor:pointer}
+.hero{background:var(--g9);color:#fff;overflow:clip}.hg{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;min-height:560px}
+.ht{padding:44px 0}h1{font-size:clamp(33px,4.9vw,56px);font-weight:800;line-height:1.28}.ht>p{font-size:18px;color:#d5e6d5;margin:16px 0 26px;max-width:30em}.ht .small{font-size:15px;margin:14px 0 0;color:#b9d3bb}
+.st{position:relative;height:560px}.st .ph{position:absolute;bottom:-70px;left:50%;margin-left:-118px}.st .ph:nth-child(1){transform:translateX(-62%) rotate(-7deg) scale(.88);transform-origin:50% 100%}.st .ph:nth-child(2){transform:translateX(62%) rotate(7deg) scale(.88);transform-origin:50% 100%}.st .ph:nth-child(3){bottom:-28px}
+.st .ct{position:absolute;bottom:0;left:-6px;width:150px;z-index:3}
+.days{position:absolute;z-index:4;top:34px;right:6px;background:var(--y);color:#2b1d00;border-radius:18px;padding:10px 18px;font-weight:600;font-size:15px;line-height:1.35;text-align:center}.days b{display:block;font-size:30px;font-weight:800;line-height:1.1}
+@media(max-width:860px){.bar nav{display:none}.hg{grid-template-columns:1fr;gap:0;min-height:0}.ht{padding:34px 0 8px}.ht .b{width:100%}.st{height:390px;width:min(390px,100%);margin-inline:auto}.st .ph{width:184px;margin-left:-92px;border-radius:28px;padding:6px;bottom:-120px}.st .ph img{border-radius:22px}.st .ph:nth-child(3){bottom:-36px}.st .ct{width:104px;left:-4px}.days{top:0;right:0;padding:8px 14px;font-size:14px}.days b{font-size:25px}}
 </style>
-<header class="hero"><div class="w">
- <div class="nav"><img src="img/icon-192.png" alt=""><b>Lingo Planet</b><span></span><button id="out" hidden>خروج</button></div>
- <div class="hg"><div class="ht" id="hero"><h1>جرّب لينجو بلانت مجانًا</h1><p>ادخل بنفسك وجرّب تطبيقاتنا أسبوع كامل، وبعدها قرّر.</p><button class="b" id="goTop">ابدأ التجربة المجانية</button><p class="small">من غير دفع ومن غير كارت بنك.</p></div>
- <div class="birds"><div class="days" id="days"><b>7</b>أيام ببلاش</div><img src="img/chatty.png" width="456" height="700" alt="تشاتي، شخصية لينجو بلانت"></div></div>
-</div></header>
+<header class="bar"><div class="w"><img src="img/icon-192.png" alt=""><b>Lingo Planet</b><nav><a href="#products">التطبيقات</a><a href="#free">إيه المجاني</a><a href="#faq">أسئلة</a></nav><button id="out" hidden>خروج</button></div></header>
+<section class="hero"><div class="w hg"><div class="ht" id="hero"><h1>جرّب لينجو بلانت مجانًا لمدة أسبوع</h1><p>ادخل على تطبيقاتنا بنفسك، ذاكر منها وحل تمارينها، وبعدها قرّر لو حابب تشترك.</p><button class="b" id="goTop">ابدأ التجربة المجانية</button><p class="small">من غير دفع، ومن غير بيانات كارت.</p></div>
+<div class="st"><div class="ph"><img src="img/s-movies.webp" width="600" height="1230" alt="شاشة من تطبيق إنجليزي الأفلام"></div><div class="ph"><img src="img/s-skolish.webp" width="600" height="1230" alt="شاشة من تطبيق سكولش"></div><div class="ph"><img src="img/s-unit.webp" width="600" height="1230" alt="شاشة يونت من تطبيق الإنجليزي العام"></div><img class="ct" src="img/chatty-bust.png" alt="تشاتي، شخصية لينجو بلانت"><div class="days" id="days"><b>7</b>أيام مجانًا</div></div></div></section>
 
 <style>
-.prods{padding:44px 0 10px}.prods h2{font-size:clamp(26px,4.4vw,38px)}.prods .lead{margin:4px 0 22px;color:#3e5546}
-.pg{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
-.p{position:relative;overflow:clip;border-radius:28px;padding:26px;min-height:330px;color:#fff;display:flex;flex-direction:column;align-items:flex-start;grid-column:span 3}
-.p h3{font-size:28px}.p p{max-width:22em;margin:6px 0 16px;font-size:17px}.p .b{margin-top:auto;position:relative;z-index:2}.p .got{font-size:15px;font-weight:800;border-radius:10px;padding:3px 12px;background:#ffffff2b;margin-bottom:10px}
-.gen{background:#0f7a35;grid-column:span 6;min-height:320px}.gen .ch{position:absolute;left:44px;bottom:26px;display:flex;direction:ltr}.gen .ch img{width:clamp(74px,14vw,160px);border-radius:50%;border:5px solid #fff;margin-left:-22px;background:#fff}
-.mov{background:#0c0c11}.mov .ps{position:absolute;left:34px;bottom:-26px;display:flex;direction:ltr;transform:rotate(-7deg)}.mov .ps img{width:112px;height:166px;object-fit:cover;border-radius:12px;margin-left:-38px;box-shadow:0 0 0 3px #0c0c11}.mov h3{color:#ffc85c}
-.sko{background:#1f3f99}.sko img{position:absolute;inset-inline-end:14px;bottom:-34px;width:150px}
-.acc{background:#ff7a3d;color:#2a0f00}.acc .got{background:#ffffff66}.acc img{position:absolute;inset-inline-end:20px;bottom:24px;width:120px}.acc .b{background:#2a0f00;color:#fff}
-.ger{background:#ffe08a;color:#2d2000}.ger .fl{position:absolute;inset-inline-end:28px;bottom:32px;width:120px;border-radius:14px;overflow:hidden}.ger .fl i{display:block;height:28px}.ger .got{background:#2d2000;color:#fff}.ger .b{background:#fff}
-@media(max-width:760px){.p,.gen{grid-column:span 6;padding:22px;min-height:300px}.mov{min-height:340px}.mov .ps{left:22px;bottom:-34px}.mov .ps img{width:88px;height:130px;margin-left:-46px}.ger .fl{bottom:auto;top:22px;inset-inline-end:22px;width:84px}.ger .fl i{height:19px}.gen{min-height:380px}.gen .ch{bottom:96px;left:auto;right:22px}.gen .ch img{width:82px;margin-left:-16px}.p p{max-width:17em}.gen p{max-width:none}}
+.facts{border-bottom:1px solid var(--ln)}.facts ul{display:grid;grid-template-columns:repeat(4,1fr)}.facts li{padding:24px 18px;border-inline-start:1px solid var(--ln);color:var(--mut);font-size:15px;line-height:1.6}.facts li:first-child{border:0;padding-inline-start:0}.facts b{display:block;color:var(--g6);font-size:30px;font-weight:800;line-height:1.3}
+@media(max-width:860px){.facts ul{grid-template-columns:1fr 1fr}.facts li{padding:16px}.facts li:nth-child(odd){border:0;padding-inline-start:0}.facts li:nth-child(n+3){border-top:1px solid var(--ln)}.facts b{font-size:26px}}
 </style>
-<main class="w prods" id="products"><h2 id="pt">هتجرّب إيه؟</h2><p class="lead" id="pl">جزء حقيقي من كل تطبيق، زي ما المشتركين بيشوفوه بالظبط.</p>
+<section class="facts"><ul class="w"><li><b>9</b>مستويات إنجليزي من التأسيس لحد C1</li><li><b>30</b>تاسك سبيكنج في كل مستوى مع Let's Talk</li><li><b>5</b>سنين دراسية في سكولش</li><li><b>7</b>أيام تجربة، بتبدأ من وقت تسجيلك</li></ul></section>
+
+<style>
+.prods{padding:64px 0 20px}.pg{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px}
+.p{display:grid;grid-template-columns:1fr 190px;gap:18px;border-radius:24px;padding:28px 28px 0;overflow:clip;background:var(--c);min-height:390px}
+.p>div:first-child{display:flex;flex-direction:column;align-items:flex-start;padding-bottom:28px}.p h3{font-size:23px}.p p{color:var(--mut);margin:8px 0 14px;font-size:15.5px}.p ul{display:grid;gap:6px;margin-bottom:20px;font-size:15px;font-weight:500}.p li{padding-inline-start:26px;position:relative;line-height:1.7}.p li::before{content:"";position:absolute;inset-inline-start:2px;top:.5em;width:13px;height:7px;border:solid var(--k);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
+.p .got{font-size:14px;font-weight:600;color:var(--k);margin-bottom:6px}.p .b{margin-top:auto;min-height:48px;font-size:16px;padding:0 20px}.p .ph{width:190px;border-radius:28px 28px 0 0;padding:6px 6px 0;align-self:end;box-shadow:0 18px 40px -20px #04140b80;height:330px;overflow:hidden}.p .ph img{border-radius:22px 22px 0 0}
+.p.big{grid-column:1/-1;grid-template-columns:1fr auto;gap:36px}.big .two{display:flex;gap:18px;align-self:end}.big .ph{width:216px;height:392px}.big .ph:last-child{height:350px}.big h3{font-size:30px}.big p{font-size:17px;max-width:30em}.big ul{font-size:16px}
+.ger{min-height:0;grid-column:1/-1;grid-template-columns:auto 1fr auto;align-items:center;padding:22px 28px}.ger>div:first-child{padding:0;display:block}.fl{width:58px;border-radius:9px;overflow:hidden;box-shadow:0 0 0 1px #0001}.fl i{display:block;height:14px}.ger p{margin:0}.ger .b{margin:0}
+@media(max-width:860px){.prods{padding-top:46px}.pg{grid-template-columns:minmax(0,1fr)}.p,.p.big{grid-template-columns:minmax(0,1fr);padding:24px 22px 0;gap:0}.p>div:first-child{padding-bottom:22px}.p .b{width:100%}.p .ph{justify-self:center;width:232px;height:290px}.big .two{justify-content:center;gap:10px}.big .two .ph{width:calc(50% - 5px);max-width:200px;height:300px}.big .two .ph:last-child{height:268px}.big h3{font-size:26px}.ger{grid-template-columns:auto minmax(0,1fr);gap:14px 16px;padding:22px}.ger .b{grid-column:1/-1}}
+</style>
+<main class="w prods" id="products"><h2 id="pt">اختار اللي حابب تجرّبه</h2><p class="lead" id="pl">ده نفس المحتوى اللي المشتركين بيذاكروا منه، وتقدر تجرّب كل التطبيقات بتسجيل واحد.</p>
 <div class="pg">
- <section class="p gen"><span class="got" data-got="general">يونت كاملة من مستواك</span><h3>الإنجليزي العام</h3><p>فيديوهات وكلمات وجرامر وألعاب واختبار، من التأسيس لحد C1.</p><button class="b" data-try="general">اختار مستواك وجرّب</button><div class="ch" aria-hidden="true"><img src="img/char-basics.png" alt=""><img src="img/char-speaky.png" alt=""><img src="img/char-talky.png" alt=""><img src="img/char-wisy.png" alt=""></div></section>
- <section class="p mov"><span class="got">4 مشاهد من فيلم</span><h3>إنجليزي الأفلام</h3><p>اتفرج على المشهد، واتعلم كلماته وتعبيراته زي ما اتقالت.</p><button class="b" data-try="movies">اتفرج واتعلم</button><div class="ps" aria-hidden="true"><img src="img/film1.jpg" alt=""><img src="img/film2.jpg" alt=""><img src="img/film3.jpg" alt=""></div></section>
- <section class="p sko"><span class="got" data-got="skolish">أول وحدة من سنتك</span><h3>سكولش لإنجليزي المدارس</h3><p>من تالتة إعدادي لتالتة ثانوي، شرح وتدريب بنظام الامتحان.</p><button class="b" data-try="skolish">اختار سنتك وجرّب</button><img src="img/foxy.png" alt="" loading="lazy"></section>
- <section class="p acc"><span class="got">3 دروس من المستوى الأول</span><h3>الأمريكان أكسنت</h3><p>اسمع، قلّد، سجّل صوتك، وقارنه بالنطق الأمريكي.</p><button class="b" data-try="accent">جرّب نطقك</button><img src="img/mic.webp" alt="" loading="lazy"></section>
- <section class="p ger"><span class="got">قريبًا</span><h3>الألماني</h3><p>مستوى A1 بنفس طريقة لينجو بلانت.</p><button class="b" data-try="german">عايز أعرف أول ما ينزل</button><div class="fl" aria-hidden="true"><i style="background:#1b1b1b"></i><i style="background:#d8232a"></i><i style="background:#f7b500"></i></div></section>
+ <section class="p big" style="--c:#e8f4e5;--k:#0f7a35"><div><span class="got" data-got="general">يونت كاملة من مستواك</span><h3>الإنجليزي العام</h3><p>كورس كامل من التأسيس لحد C1، كل يونت فيها شرح وتدريب واختبار.</p><ul><li>فيديوهات محادثة بترجمة، وكلمات بالنطق والمثال</li><li>جرامر وقراءة وألعاب واختبار في آخر اليونت</li><li>Let's Talk: شوف الـ 30 تاسك سبيكنج بتوع مستواك</li></ul><button class="b dk" data-try="general">اختار مستواك وجرّب</button></div><div class="two"><div class="ph"><img src="img/s-unit.webp" alt="أقسام اليونت" loading="lazy"></div><div class="ph"><img src="img/s-talk.webp" alt="لوحة Let's Talk وفيها 30 يوم" loading="lazy"></div></div></section>
+ <section class="p" style="--c:#fdecec;--k:#b3202e"><div><span class="got">أول 4 مشاهد من فيلم</span><h3>إنجليزي الأفلام</h3><p>اتفرج على المشهد واتعلم الكلام زي ما الناس بتقوله.</p><ul><li>كلمات وتعبيرات وعامية</li><li>كويز على كل درس</li></ul><button class="b dk" data-try="movies">جرّب أول مشهد</button></div><div class="ph"><img src="img/s-movies.webp" alt="مشاهد الفيلم" loading="lazy"></div></section>
+ <section class="p" style="--c:#e9eefc;--k:#1f3f99"><div><span class="got" data-got="skolish">أول وحدة من سنتك</span><h3>سكولش</h3><p>إنجليزي المدارس من تالتة إعدادي لتالتة ثانوي.</p><ul><li>شرح بالفيديو وتدريب</li><li>أسئلة بنظام الامتحان</li></ul><button class="b dk" data-try="skolish">اختار سنتك وجرّب</button></div><div class="ph"><img src="img/s-skolish.webp" alt="أقسام الوحدة في سكولش" loading="lazy"></div></section>
+ <section class="p" style="--c:#fff3dc;--k:#8a5200;grid-column:1/-1"><div><span class="got">3 دروس من المستوى الأول</span><h3>الأمريكان أكسنت</h3><p>اتعلم أصوات الأمريكان صوت صوت، واسمع نفسك جنب النطق الأصلي.</p><ul><li>فيديو يوضح شكل البق مع كل صوت</li><li>جمل سريعة وشادوينج</li><li>سجّل صوتك وقارنه بالنطق الأمريكي</li></ul><button class="b dk" data-try="accent">جرّب نطقك</button></div><div class="ph"><img src="img/s-accent.webp" alt="درس من كورس الأكسنت" loading="lazy"></div></section>
+ <section class="p ger" style="--c:#f4f4f1;--k:#4b5f53"><div class="fl" aria-hidden="true"><i style="background:#1b1b1b"></i><i style="background:#d8232a"></i><i style="background:#f7b500"></i></div><div><h3>الألماني قريبًا</h3><p>مستوى A1 بنفس طريقة لينجو بلانت.</p></div><button class="b wt" data-try="german">بلّغني أول ما ينزل</button></section>
 </div></main>
 
 <style>
-.how{padding:44px 0}.how ol{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.how li{border-top:5px solid var(--g6);padding-top:12px}.how h3{font-size:21px}.how li p{color:#3e5546}
-.end{background:var(--lime);padding:40px 0}.end .w{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}.end h2{font-size:clamp(24px,4vw,34px)}.end .b{background:var(--g9);color:#fff}
-footer{padding:22px 0 30px;font-size:15px;color:#3e5546;text-align:center}
-@media(max-width:760px){.how ol{grid-template-columns:1fr}}
+.free{padding:56px 0}.ft{width:100%;border-collapse:collapse;margin-top:24px;text-align:start}.ft th,.ft td{padding:15px 14px;border-bottom:1px solid var(--ln);text-align:start;vertical-align:top;line-height:1.7}.ft thead th{font-weight:600;color:var(--mut);font-size:15px}.ft tbody th{font-weight:600;width:24%}.ft td:nth-child(2){background:var(--tint);color:var(--g9);font-weight:500}.ft thead th:nth-child(2){background:var(--g6);color:#fff;border-radius:12px 12px 0 0;border:0}
+.how{background:var(--tint);padding:54px 0}.how ol{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:22px}.how h3{font-size:19px;color:var(--g6)}.how li p{color:var(--mut)}
+.faq{padding:56px 0}.faq .w{display:grid;grid-template-columns:.7fr 1.3fr;gap:30px}details{border-bottom:1px solid var(--ln)}summary{cursor:pointer;font-weight:600;padding:16px 0;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:12px}summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:24px;line-height:1.2;color:var(--g6)}details[open] summary::after{content:"–"}details p{color:var(--mut);padding-bottom:18px}
+.end{background:var(--g9);color:#fff;padding:46px 0}.end .w{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}.end p{color:#d5e6d5;margin-top:4px}
+footer{padding:24px 0 32px;font-size:15px;color:var(--mut);text-align:center}
+@media(max-width:860px){.free,.faq{padding:44px 0}.how ol,.faq .w{grid-template-columns:1fr;gap:18px}.ft th,.ft td{padding:12px 9px;font-size:14.5px}.ft tbody th{width:25%}.end .b{width:100%}}
 </style>
-<section class="w how"><h2>إزاي تبدأ؟</h2><ol><li><h3>سجّل بالجيميل</h3><p>اكتب اسمك ورقم الواتساب بتاعك مرة واحدة.</p></li><li><h3>جرّب أسبوع كامل</h3><p>كل حاجة بتفتح على طول، من غير ما تستنى موافقة.</p></li><li><h3>قول رأيك</h3><p>ولو عجبك، كلّم الأدمن وكمّل من مكانك.</p></li></ol></section>
+<section class="w free" id="free"><h2>إيه المجاني، وإيه اللي بيفتح مع الاشتراك؟</h2><table class="ft"><thead><tr><th scope="col">التطبيق</th><th scope="col">في الأسبوع المجاني</th><th scope="col">مع الاشتراك</th></tr></thead><tbody>
+<tr><th scope="row">الإنجليزي العام</th><td>يونت 1 من مستوى واحد</td><td>كل وحدات مستواك، والاختبار النهائي والشهادة</td></tr>
+<tr><th scope="row">السبيكنج</th><td>تشوف تاسكات Let's Talk وأسئلة أول يوم</td><td>تسجّل إجاباتك ويوصلك تقرير بأخطائك</td></tr>
+<tr><th scope="row">الأفلام</th><td>4 مشاهد من فيلم</td><td>الفيلم كامل وباقي أفلام المستوى</td></tr>
+<tr><th scope="row">سكولش</th><td>أول وحدة من سنتك</td><td>وحدات الترم والقصة والامتحانات</td></tr>
+<tr><th scope="row">الأكسنت</th><td>أول 3 دروس</td><td>باقي الدروس</td></tr></tbody></table></section>
+<section class="how"><div class="w"><h2>إزاي تبدأ؟</h2><ol><li><h3>سجّل بالجيميل</h3><p>اكتب اسمك ورقم الواتساب بتاعك مرة واحدة.</p></li><li><h3>جرّب على طول</h3><p>كل حاجة بتفتح في ساعتها، من غير ما تستنى موافقة.</p></li><li><h3>قول رأيك</h3><p>ولو عجبك، كلّم الأدمن من نفس الصفحة وكمّل معانا.</p></li></ol></div></section>
+<section class="faq" id="faq"><div class="w"><h2>أسئلة بتتكرر</h2><div>
+<details open><summary>هدفع حاجة في التجربة؟</summary><p>لا. الأسبوع مجاني، ومش بنطلب بيانات دفع، ومفيش أي اشتراك بيبدأ لوحده.</p></details>
+<details><summary>إيه اللي بيحصل بعد 7 أيام؟</summary><p>التجربة بتتقفل. لو حابب تكمّل، كلّم الأدمن على الواتساب ويفتحلك اللي اخترته.</p></details>
+<details><summary>ينفع أغيّر المستوى أو السنة بعد ما أختار؟</summary><p>لا، الاختيار مرة واحدة في التجربة. اختار أقرب حاجة لمستواك دلوقتي.</p></details>
+<details><summary>ليه محتاجين رقم الواتساب؟</summary><p>عشان نعرف رأيك في التجربة، ونساعدك لو قابلتك مشكلة، ونقولك تفاصيل الاشتراك.</p></details></div></div></section>
 <section class="end"><div class="w"><div><h2 id="et">عجبك اللي شفته؟</h2><p id="ep">كلّم الأدمن دلوقتي واشترك.</p></div><button class="b" id="sub">عايز أشترك</button></div></section>
 <footer>Lingo Planet · Diaa Magdy</footer>
 
 <style>
 dialog{border:0;border-radius:24px;padding:0;width:min(480px,100% - 28px);max-height:calc(100dvh - 28px);color:var(--ink)}dialog::backdrop{background:#04140bc4}
-.d{padding:26px 22px 22px;position:relative}.d h2{font-size:25px;color:var(--g9);padding-inline-end:44px}.d>p{margin:4px 0 14px}.x{position:absolute;top:14px;inset-inline-end:14px;width:44px;height:44px;border:0;border-radius:50%;background:#eef3ec;font-size:26px;line-height:1;cursor:pointer;color:var(--ink)}
-label{display:block;font-weight:800;margin:12px 0 4px}input{width:100%;min-height:52px;border:2px solid #cddccb;border-radius:14px;padding:0 14px;font:700 17px Cairo,sans-serif;color:var(--ink);background:#fff}input:focus{border-color:var(--g6);outline:0}.hint{font-size:15px;color:#4a6152;margin-top:3px}.err{color:#b3261e;font-weight:700;min-height:1.7em;margin:8px 0}
-.gl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.gl button{border:2px solid #cddccb;border-radius:16px;background:#fff;padding:10px 6px;cursor:pointer;font:800 15px/1.4 Cairo,sans-serif;color:var(--ink);min-height:74px}.gl button b{display:block;font-size:20px;direction:ltr}.gl button[aria-pressed=true]{border-color:var(--g6);background:#e9f7e4;box-shadow:inset 0 0 0 1px var(--g6)}.gl.y{grid-template-columns:1fr 1fr}
+.d{padding:26px 22px 22px;position:relative}.d h2{font-size:23px;color:var(--g9);padding-inline-end:44px}.d>p{margin:4px 0 14px}.x{position:absolute;top:14px;inset-inline-end:14px;width:44px;height:44px;border:0;border-radius:50%;background:#eef3ec;font-size:26px;line-height:1;cursor:pointer;color:var(--ink)}
+label{display:block;font-weight:600;margin:12px 0 4px}input{width:100%;min-height:52px;border:2px solid #cddccb;border-radius:14px;padding:0 14px;font:500 17px Alexandria,Cairo,sans-serif;color:var(--ink);background:#fff}input:focus{border-color:var(--g6);outline:0}.hint{font-size:15px;color:#4a6152;margin-top:3px}.err{color:#b3261e;font-weight:700;min-height:1.7em;margin:8px 0}
+.gl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.gl button{border:2px solid #cddccb;border-radius:16px;background:#fff;padding:10px 6px;cursor:pointer;font:600 14px/1.5 Alexandria,Cairo,sans-serif;color:var(--ink);min-height:74px}.gl button b{display:block;font-size:20px;direction:ltr}.gl button[aria-pressed=true]{border-color:var(--g6);background:#e9f7e4;box-shadow:inset 0 0 0 1px var(--g6)}.gl.y{grid-template-columns:1fr 1fr}
 .d .b.wa{justify-content:space-between;width:100%;margin-top:8px}.off{background:#fff3cd;border-radius:12px;padding:8px 14px}
 </style>
 <dialog id="dlg"><div class="d" id="dd"></div></dialog>
@@ -100,7 +111,7 @@ function paint(){
  $('#out').hidden=st==='out';const n=TRY.left();
  if(st==='on'){const f=TRY.s.name.trim().split(/\s+/)[0];$('#hero').innerHTML=`<h1>أهلًا يا ${E(f)}!</h1><p>التجربة شغالة. اختار أي تطبيق وابدأ على طول.</p><a class="b" href="#products">يلا نجرّب</a>`;$('#days').innerHTML=n===1?'<b>آخر</b>يوم':`<b>${n}</b>${n===2?'يوم باقيين':n>10?'يوم باقي':'أيام باقية'}`;
   const g=TRY.s.gl,k=TRY.s.sk;if(g){$('[data-got=general]').textContent='يونت 1 من '+TRY.LVL[g];$('[data-try=general]').textContent='كمّل التجربة';}if(k){$('[data-got=skolish]').textContent='أول وحدة · '+TRY.YR[k];$('[data-try=skolish]').textContent='كمّل التجربة';}}
- else if(st==='end'){$('#hero').innerHTML=`<h1>أسبوع التجربة خلص</h1><p>نتمنى تكون استمتعت معانا. كلّم الأدمن وافتح اللي عجبك كامل.</p><button class="b" id="endSub">عايز أشترك</button>`;$('#endSub').onclick=()=>contact('','كمّل معانا','قول للأدمن إيه أكتر منتج عجبك.');$('#days').innerHTML='<b>شكرًا</b>إنك جرّبت';$('#pt').textContent='تحب تكمّل في إيه؟';$('#pl').textContent='اختار المنتج، وهنوصّلك بالأدمن على الواتساب.';document.querySelectorAll('[data-try]:not([data-try=german])').forEach(b=>b.textContent='عايز أشترك');}
+ else if(st==='end'){$('#hero').innerHTML=`<h1>أسبوع التجربة خلص</h1><p>نتمنى تكون استمتعت معانا. كلّم الأدمن وافتح اللي عجبك كامل.</p><button class="b" id="endSub">عايز أشترك</button>`;$('#endSub').onclick=()=>contact('','كمّل معانا','قول للأدمن إيه أكتر منتج عجبك.');$('#days').innerHTML='<b>شكرًا</b>على تجربتك';$('#pt').textContent='تحب تكمّل في إيه؟';$('#pl').textContent='اختار المنتج، وهنوصّلك بالأدمن على الواتساب.';document.querySelectorAll('[data-try]:not([data-try=german])').forEach(b=>b.textContent='عايز أشترك');}
  if(pub.discount)$('#ep').textContent=`كلّم الأدمن دلوقتي واحصل على خصم ${pub.discount}%.`;}
 function inapp(){const u=location.href.split('#')[0];
  open(`<h2>افتح الصفحة في المتصفح</h2><p>جوجل مش بيسمح بتسجيل الدخول من جوه فيسبوك أو إنستجرام أو تيك توك.</p>${AND?`<a class="b full" href="intent://${E(u.replace(/^https?:\/\//,''))}#Intent;scheme=https;package=com.android.chrome;end">افتحها في Chrome</a>`:`<p>اضغط على النقط أو علامة المشاركة، واختار «Open in browser» أو «فتح في Safari».</p>`}<label for="lnk">أو انسخ اللينك</label><input id="lnk" dir="ltr" readonly value="${E(u)}"><button class="b wt full" id="cpy">انسخ اللينك</button>`);

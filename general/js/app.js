@@ -557,7 +557,7 @@ function vHome(){
      return `<${op?'a':'div'} class="ucard ${op?'open':'lock'}" ${op?`href="${H('unit-'+n)}"`:`onclick="TRY.want('general')"`}>
       <div class="ucov" style="background-image:url(${u.cover})"><span>${u.icon}</span></div>
       <div class="num">UNIT ${n}</div><h3>${u.title}</h3><div class="ar">${u.ar}</div>
-      <div class="bar"><i data-prog="${n}" style="width:${p}%"></i></div><div class="pc">${p}% done${t!==null?` · 📝 ${t}%`:''}</div></${op?'a':'div'}>`;}).join('')}${window.TALK&&TALK.has(LVL)?TALK.card():''}</div>
+      <div class="bar"><i data-prog="${n}" style="width:${p}%"></i></div><div class="pc">${p}% done${t!==null?` · 📝 ${t}%`:''}</div></${op?'a':'div'}>${n===1?TALK.card():''}`;}).join('')}</div>
    <div class="bigcards">
     <div class="bc bc-game"><h3>🏆 Champions</h3><p class="ar">أبطال التحديات — مين جايب أعلى سكور في كل لعبة.</p><a class="btn b-lime" href="#champions">See the champions</a><div class="em">🎮</div></div>
     <div class="bc bc-me"><h3>📈 My progress</h3><p class="ar">نسبة مذاكرتك في كل وحدة ونتايج اختباراتك.</p><button class="btn b-lime" onclick="openProfile()">My account</button><div class="em">🦜</div></div>

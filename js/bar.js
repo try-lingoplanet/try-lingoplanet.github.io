@@ -15,7 +15,7 @@ const waBtns=p=>S.phones.map(a=>`<a class="trywa" target="_blank" rel="noopener"
 const off=()=>S.discount?`<p class="tryoff">خصم <b>${S.discount}%</b> لأصحاب التجربة</p>`:'';
 TRY.want=function(p){p=p||prodNow();TRY.up({['want.'+p]:Date.now()}).catch(()=>{});
   sheet(`<h2>عجبك ${E(TRY.PROD[p].t)}؟</h2><p>الجزء ده للمشتركين. كلّم الأدمن دلوقتي ويفتحلك الباقي كله.</p>${off()}${waBtns(p)}`);};
-TRY.lockedSpeak=()=>{sheet(`<h2>اختبار السبيكنج</h2><p>بتسجّل إجاباتك، وتاخد تقرير بأخطائك في النطق والجرامر ودرجة من 10. التصحيح متاح للمشتركين فقط.</p>${off()}${waBtns('general')}`);TRY.up({'want.general':Date.now()}).catch(()=>{});};
+TRY.lockedSpeak=k=>{sheet(`<h2>${k==='talk'?"Let's Talk · 30 يوم سبيكنج":'اختبار السبيكنج'}</h2><p>${k==='talk'?'كل يوم بتجاوب بصوتك على 5 أسئلة، وبيوصلك تقرير بأخطائك.':'بتسجّل إجاباتك، وتاخد تقرير بأخطائك في النطق والجرامر ودرجة من 10.'} التسجيل والتصحيح متاحين للمشتركين فقط.</p>${off()}${waBtns('general')}`);TRY.up({'want.general':Date.now()}).catch(()=>{});};
 TRY.rate=function(p){p=p||prodNow();const m=TRY.myFb(p)||{};let st=m.stars||0;
   sheet(`<h2>إيه رأيك في ${E(TRY.PROD[p].t)}؟</h2><div class="trystars" role="group" aria-label="التقييم">${[1,2,3,4,5].map(i=>`<button data-st="${i}" aria-label="${i} من 5">★</button>`).join('')}</div>
    <label class="trylab" for="tryTx">إيه اللي عجبك؟ وإيه اللي ناقص؟</label><textarea id="tryTx" rows="4" maxlength="1000">${E(m.text||'')}</textarea><p class="tryerr" id="tryEr" role="alert"></p><button class="trygo" id="trySend">ابعت رأيك</button>`);
@@ -39,6 +39,7 @@ const seen=new Set(),sent=new Set();let last='',t=null,first=true;
 function look(){const p=prodNow(),h=location.hash.slice(1);let k='';
   if(p==='accent'){const m=/^accent\/(l\d-\d+)/.exec(h);k=m?'accent_'+m[1]:'';}
   else if(p==='movies'){const m=/^film\/[\w-]+\/(\d+)/.exec(h);k=m?'movies_scene'+m[1]:'';}
+  else if(/\/talk$|^talk$/.test(h))k='general_letstalk';
   else{const m=/unit-\d\/(\w+)/.exec(h);k=m?p+'_'+m[1]:/unit-\d/.test(h)?p+'_unit':'';}
   if(k&&!sent.has(k))seen.add(k);if(p!==last){last=p;first=true;}
   if(first){first=false;flush();}else if(seen.size&&!t)t=setTimeout(flush,60000);}

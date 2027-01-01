@@ -27,3 +27,6 @@ html.try-on #acFrame{top:var(--tb);height:calc(100% - var(--tb));height:calc(100
 .trybar :focus-visible,.trysheet :focus-visible,.trycard :focus-visible{outline:3px solid #ffc531;outline-offset:2px}
 @media(max-width:420px){.trybar{gap:5px;padding:0 8px}.trybar a,.trybar button{font-size:13px;padding:0 9px}.trybar .tryhome{padding:0 2px}.tryleft{font-size:12px}}
 @media print{.trybar,.trycard{display:none}html.try-on body{padding-top:0}}
+/* Let's Talk, day 1 questions */
+.try-qs{margin:0 0 16px;padding-inline-start:26px;display:grid;gap:14px}.try-qs b{display:block;font-size:17px}.try-qs .ar{color:#4a6152;font-weight:700}.try-qs em{display:block;font-style:normal;color:#0f7a35;font-weight:700;font-size:15px}
+.tkar{direction:rtl;text-align:start;font:700 15px/1.6 Cairo,sans-serif;color:#4a6152}.tk-card .tkar{font-size:13px;line-height:1.4;text-align:left}
