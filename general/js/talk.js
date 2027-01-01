@@ -11,5 +11,5 @@ window.TALK={
   <section class="tk-board" id="tkQ"></section></main>`;
   const show=i=>{const [t,a]=T.days[i];document.querySelectorAll('.tk-day').forEach((b,k)=>b.classList.toggle('on',k===i));
    document.getElementById('tkQ').innerHTML=`<div class="tk-bh"><div><b>Day ${i+1} · ${esc(t)}</b><small class="tkar">${esc(a)}</small></div></div>${i?`<p class="tkar" style="margin:0 0 12px">5 أسئلة عن الموضوع ده، وبتفتح مع الاشتراك. تقدر تشوف أسئلة اليوم الأول كاملة.</p>`:`<ol class="try-qs">${T.qs.map(q=>`<li><b>${esc(q[0])}</b><span class="ar">${esc(q[1])}</span><em>${esc(q[2])}</em></li>`).join('')}</ol>`}<button class="btn b-g" onclick="TRY.lockedSpeak('talk')">🎤 Record my answer 🔒</button>`;};
-  document.querySelectorAll('[data-tk]').forEach(b=>b.onclick=()=>{show(+b.dataset.tk);document.getElementById('tkQ').scrollIntoView({behavior:'smooth',block:'nearest'});});show(0);}
+  document.querySelectorAll('[data-tk]').forEach(b=>b.onclick=()=>{show(+b.dataset.tk);document.getElementById('tkQ').scrollIntoView({behavior:'smooth',block:'nearest'});});show(0);scrollTo(0,0);}
 };
