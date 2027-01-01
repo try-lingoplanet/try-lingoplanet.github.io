@@ -21,7 +21,7 @@ const T={
   s:ls(SK),
   esc:s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
   exp:s=>s.created+C.days*DAY,
-  left(s){s=s||T.s;return s?Math.max(0,Math.ceil((T.exp(s)-Date.now())/DAY)):0;},
+  left(s){s=s||T.s;return s?Math.min(C.days,Math.max(0,Math.ceil((T.exp(s)-Date.now())/DAY))):0;},
   live(s){s=s||T.s;return !!s&&T.exp(s)>Date.now();},
   phone(p){p=String(p||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[^\d+]/g,'').replace(/^00/,'+');
     if(/^01[0125]\d{8}$/.test(p))return '2'+p;if(/^1[0125]\d{8}$/.test(p))return '20'+p;p=p.replace(/^\+/,'');

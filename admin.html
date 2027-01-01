@@ -33,7 +33,7 @@ select,input,textarea{border:2px solid var(--ln);border-radius:12px;background:#
 <div id="ppl" hidden><div class="fl"><input id="q" type="search" placeholder="ابحث بالاسم أو الرقم أو الجيميل" aria-label="بحث"><select id="fp" aria-label="المنتج"><option value="">كل المنتجات</option></select><select id="fs" aria-label="المتابعة"><option value="">كل الحالات</option></select></div><div id="list"></div></div>
 <div id="ops" hidden></div><div id="set" hidden></div></div></div>
 <div id="msg" role="status" hidden></div>
-<script src="config.js"></script><script src="js/core.js"></script>
+<script src="config.js"></script><script src="js/core.js?v=2"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],E=TRY.esc,D=TRY.DAY;
@@ -69,7 +69,7 @@ function over(){const U=users(),F=fbs(),v=Object.entries(X.vis).filter(([k])=>in
 const NZ=s=>String(s||'').toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
 function filt(){const q=NZ($('#q').value.trim()),qp=q.replace(/\D/g,'').replace(/^0/,''),p=$('#fp').value,s=$('#fs').value;return users().filter(u=>(!q||NZ(u.name).includes(q)||NZ(u.email).includes(q)||(qp.length>2&&u.phone.includes(qp)))&&(!p||(u.open||{})[p]||(u.want||{})[p])&&(!s||(crm(u).status||'new')===s));}
 function out(u){const p=top(u);return (pub.outreach||DEF).replaceAll('{الاسم}',u.name.split(' ')[0]).replaceAll('{المنتج}',p?TRY.PROD[p].t:'لينجو بلانت');}
-function row(u){const left=Math.ceil((u.created+TRY_CONFIG.days*D-Date.now())/D),F=X.fb.filter(f=>f.uid===u.uid),c=crm(u),n=k=>TRY.PROD[k]?TRY.PROD[k].t.split(' · ')[0]:k;
+function row(u){const left=Math.min(TRY_CONFIG.days,Math.ceil((u.created+TRY_CONFIG.days*D-Date.now())/D)),F=X.fb.filter(f=>f.uid===u.uid),c=crm(u),n=k=>TRY.PROD[k]?TRY.PROD[k].t.split(' · ')[0]:k;
  const seen=Object.keys(u.seen||{}).map(k=>{const [a,b]=k.split('_');return a==='accent'?'أكسنت درس '+(+(b||'').slice(3)||''):a==='movies'?'مشهد '+(b||'').replace(/\D/g,''):SEEN[b]||'';}).filter((x,i,A)=>x&&A.indexOf(x)===i);
  return `<article class="r" data-u="${E(u.uid)}"><div><h3>${E(u.name)}</h3><small dir="ltr" style="text-align:right">+${E(u.phone)}</small><small>${E(u.email)}</small><small>سجّل ${fd(u.created)} · ${left>0?(left===1?'آخر يوم':left===2?'باقي يومين':'باقي '+left+' أيام'):'تجربته خلصت'}</small></div>
  <div><div class="tg">${Object.keys(u.open||{}).map(k=>`<span>${E(n(k))}${k==='general'&&u.gl?' '+E(TRY.LVL[u.gl]):k==='skolish'&&u.sk?' '+E(TRY.YR[u.sk]):''}</span>`).join('')||'<span>ما فتحش حاجة لسه</span>'}${Object.keys(u.want||{}).map(k=>`<span class="w1">عايز ${E(n(k))}</span>`).join('')}</div>${seen.length?`<small style="margin-top:6px">شاف: ${E(seen.join('، '))}</small>`:''}${F.map(f=>`<p class="op"><span class="st">${'★'.repeat(f.stars)}</span> ${E(n(f.product))}${f.text?': '+E(f.text):''}</p>`).join('')}</div>
