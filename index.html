@@ -118,7 +118,11 @@ function form(){
   if(n.split(' ').length<3||n.length<5){er.textContent='اكتب اسمك الثلاثي.';return $('#nm').focus();}if(!p){er.textContent='رقم الواتساب مش مظبوط، راجعه.';return $('#ph').focus();}
   const b=$('#sv');b.disabled=true;er.textContent='';
   try{await TRY.start(n,p);state();if(next){const q=next;next=null;go(q);}else{dlg.close();st==='end'?scrollTo({top:0}):$('#products').scrollIntoView();}}
-  catch(x){console.warn(x);b.disabled=false;er.textContent=x.message==='used'?'الرقم ده اتعملت بيه تجربة قبل كده. كلّم الأدمن لو محتاج مساعدة.':'التسجيل ما كملش. اتأكد من النت وجرّب تاني.';}};}
+  catch(x){console.warn(x);b.disabled=false;if(x.message!=='used'){er.textContent='التسجيل ما كملش. اتأكد من النت وجرّب تاني.';return;}
+   /* people who registered with Gmail before 1 Jan 2027, coming back from another browser */
+   er.textContent='الرقم ده متسجل قبل كده بالجيميل. ادخل بنفس الجيميل وكمّل أسبوعك.';if($('#old'))return;
+   b.insertAdjacentHTML('afterend','<button type="button" class="b wt full" id="old">كمّل بالجيميل القديم</button>');
+   $('#old').onclick=async()=>{try{await TRY.login();await TRY.refresh();state();if(st==='form'){er.textContent='الجيميل ده مش متسجل بيه. جرّب جيميل تاني.';return;}dlg.close();if(next&&st==='on'){const q=next;next=null;go(q);}}catch(z){console.warn(z);er.textContent='الدخول ما كملش. افتح الصفحة من Chrome أو Safari وجرّب تاني، أو كلّم الأدمن.';}};}};}
 const LVD=[['preA1','التأسيس'],['a1p','مبتدئ متقدم'],['a2','قبل المتوسط'],['a2p','قبل المتوسط +'],['b1','متوسط'],['b1p','متوسط +'],['b2','فوق المتوسط'],['b2p','فوق المتوسط +'],['c1','متقدم']];
 function pick(kind){const g=kind==='general';let v=null;
  open(`<h2>${g?'اختار مستواك':'اختار سنتك'}</h2><p>هتتفتحلك وحدة كاملة من اختيارك. الاختيار مرة واحدة، فاختار اللي يناسبك.</p><div class="gl ${g?'':'y'}">${g?LVD.map(([k,a])=>`<button data-v="${k}" aria-pressed="false"><b>${TRY.LVL[k]}</b>${a}</button>`).join(''):[9,1,2,4,3].map(k=>`<button data-v="${k}" aria-pressed="false">${TRY.YR[k]}</button>`).join('')}</div>${g?'<p class="hint">مش متأكد؟ ابدأ بـ A1+ لو بتعرف تقرا جمل بسيطة، وبالتأسيس لو بتبدأ من الأول.</p>':''}<p class="err" id="er" role="alert"></p><button class="b full" id="ok" disabled>ابدأ</button>`);
